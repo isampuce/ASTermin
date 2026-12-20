@@ -1,3 +1,13 @@
+# ASTermin
+
+Web aplikacija za rezervaciju termina u automehanicarskoj radionici. Klijent doda svoje vozilo, izabere uslugu i slobodan termin i plati kaparu, pa ne mora zvati radionicu da pita ima li mjesta.
+
+Aplikaciju koriste:
+
+- klijent - rezervise termin i prati popravku 
+- mehanicar - vidi svoj raspored i prima vozila
+- admin - uredjuje usluge, mehanicare i radno vrijeme
+
 # Market – starter projekat za seminarski rad (RS1 2026/27)
 
 Starter je kompletna aplikacija na kojoj radite seminarski rad:
