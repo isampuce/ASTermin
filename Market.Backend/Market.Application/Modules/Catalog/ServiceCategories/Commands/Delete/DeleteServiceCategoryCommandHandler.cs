@@ -10,6 +10,12 @@ public sealed class DeleteServiceCategoryCommandHandler(IAppDbContext context)
 
         if (category is null)
             throw new MarketNotFoundException("Kategorija usluga nije pronađena.");
+   
+        var hasServices = await context.Services
+            .AnyAsync(x => x.ServiceCategoryId == category.Id, ct);
+
+        if (hasServices)
+            throw new MarketConflictException($"Kategorija {category.Name} ima usluge i ne može se obrisati.");
 
         context.ServiceCategories.Remove(category);
         await context.SaveChangesAsync(ct);
