@@ -240,6 +240,26 @@
     "TITLE": "Postavke",
     "EMPTY": "Ovdje dolaze postavke aplikacije (npr. podaci o firmi, podrazumijevana valuta, pravila poslovanja). Lični podaci i lozinka su na stranici „Moj profil”."
   },
+    "SERVICE_CATEGORIES": {
+    "TITLE": "Kategorije usluga",
+    "SEARCH": "Pretraži kategorije",
+    "CREATE_TITLE": "Nova kategorija",
+    "EDIT_TITLE": "Uredi kategoriju",
+    "NAME": "Naziv",
+    "STATUS": "Status",
+    "ACTIONS": "Akcije",
+    "ENABLED": "Aktivna",
+    "DISABLED": "Neaktivna",
+    "SAVE": "Sačuvaj",
+    "CANCEL": "Otkaži",
+    "DELETE": "Obriši",
+    "DELETE_CONFIRM": "Želite li obrisati kategoriju \"{{name}}\"?",
+    "SAVED": "Kategorija je sačuvana.",
+    "DELETED": "Kategorija je obrisana.",
+    "NO_DATA": "Nema kategorija za prikaz",
+    "LOAD_ERROR": "Kategorije se ne mogu učitati.",
+    "DELETE_ERROR": "Kategorija se ne može obrisati."
+  },
   "PRODUCT_CATEGORIES": {
     "TITLE": "Kategorije Proizvoda",
     "SUBTITLE": "Upravljanje kategorijama proizvoda",

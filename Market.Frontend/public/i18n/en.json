@@ -240,6 +240,26 @@
     "TITLE": "Settings",
     "EMPTY": "Application settings go here (e.g. company details, default currency, business rules). Personal data and password are on the “My profile” page."
   },
+    "SERVICE_CATEGORIES": {
+    "TITLE": "Service categories",
+    "SEARCH": "Search categories",
+    "CREATE_TITLE": "New category",
+    "EDIT_TITLE": "Edit category",
+    "NAME": "Name",
+    "STATUS": "Status",
+    "ACTIONS": "Actions",
+    "ENABLED": "Active",
+    "DISABLED": "Inactive",
+    "SAVE": "Save",
+    "CANCEL": "Cancel",
+    "DELETE": "Delete",
+    "DELETE_CONFIRM": "Do you want to delete the category \"{{name}}\"?",
+    "SAVED": "Category saved.",
+    "DELETED": "Category deleted.",
+    "NO_DATA": "No categories to display",
+    "LOAD_ERROR": "Categories could not be loaded.",
+    "DELETE_ERROR": "Category could not be deleted."
+  },
   "PRODUCT_CATEGORIES": {
     "TITLE": "Product Categories",
     "SUBTITLE": "Manage product categories",
