@@ -8,6 +8,7 @@ public partial class DatabaseContext : DbContext, IAppDbContext
 {
     public DbSet<ProductCategoryEntity> ProductCategories => Set<ProductCategoryEntity>();
     public DbSet<ServiceCategoryEntity> ServiceCategories => Set<ServiceCategoryEntity>();
+    public DbSet<ServiceEntity> Services => Set<ServiceEntity>();
     public DbSet<ProductEntity> Products => Set<ProductEntity>();
     public DbSet<PromotionEntity> Promotions => Set<PromotionEntity>();
     public DbSet<MarketUserEntity> Users => Set<MarketUserEntity>();

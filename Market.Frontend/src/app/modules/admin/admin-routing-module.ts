@@ -15,6 +15,7 @@ import {OrderEditComponent} from './orders/order-edit/order-edit.component';
 import {ExchangeRatesComponent} from './finance/exchange-rates/exchange-rates.component';
 import {unsavedChangesGuard} from '../shared/guards/unsaved-changes.guard';
 import { ServiceCategoriesComponent } from './catalogs/service-categories/service-categories.component';
+import { ServicesComponent } from './catalogs/services/services.component';
 const routes: Routes = [
   {
     path: '',
@@ -43,6 +44,11 @@ const routes: Routes = [
       {
         path: 'service-categories',
         component: ServiceCategoriesComponent,
+      },
+            // SERVICES
+      {
+        path: 'services',
+        component: ServicesComponent,
       },
       // PROMOTIONS (baneri na početnoj stranici)
       {
