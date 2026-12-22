@@ -1,0 +1,67 @@
+<h2 mat-dialog-title>
+  {{ (service ? 'SERVICES.EDIT_TITLE' : 'SERVICES.CREATE_TITLE') | translate }}
+</h2>
+
+<mat-dialog-content>
+  <form [formGroup]="form" (ngSubmit)="onSubmit()" id="service-form">
+    @if (errorMessage) {
+      <p class="error-message">{{ errorMessage }}</p>
+    }
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>{{ 'SERVICES.NAME' | translate }}</mat-label>
+      <input matInput formControlName="name" maxlength="150" autocomplete="off" />
+      <mat-error><app-fit-field-error [control]="form.controls.name" /></mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>{{ 'SERVICES.CATEGORY' | translate }}</mat-label>
+      <mat-select formControlName="serviceCategoryId">
+        @for (category of categories; track category.id) {
+          <mat-option [value]="category.id">{{ category.name }}</mat-option>
+        }
+      </mat-select>
+      <mat-error><app-fit-field-error [control]="form.controls.serviceCategoryId" /></mat-error>
+    </mat-form-field>
+
+    <div class="form-row">
+      <mat-form-field appearance="outline">
+        <mat-label>{{ 'SERVICES.DURATION' | translate }}</mat-label>
+        <input matInput type="number" formControlName="durationMinutes" min="5" max="480" step="5" />
+        <span matTextSuffix>min</span>
+        <mat-error>
+          <app-fit-field-error
+            [control]="form.controls.durationMinutes"
+            [messages]="{ pattern: 'VALIDATION.INTEGER' }"
+          />
+        </mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>{{ 'SERVICES.PRICE' | translate }}</mat-label>
+        <input matInput type="number" formControlName="price" min="0.01" step="0.01" />
+        <span matTextSuffix>KM</span>
+        <mat-error><app-fit-field-error [control]="form.controls.price" /></mat-error>
+      </mat-form-field>
+    </div>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>{{ 'SERVICES.DESCRIPTION' | translate }}</mat-label>
+      <textarea matInput formControlName="description" maxlength="1000" rows="3"></textarea>
+      <mat-error><app-fit-field-error [control]="form.controls.description" /></mat-error>
+    </mat-form-field>
+
+    <mat-checkbox formControlName="isEnabled">
+      {{ 'SERVICES.ENABLED' | translate }}
+    </mat-checkbox>
+  </form>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button type="button" (click)="onCancel()" [disabled]="isSaving">
+    {{ 'SERVICES.CANCEL' | translate }}
+  </button>
+  <button mat-raised-button color="primary" type="submit" form="service-form" [disabled]="isSaving">
+    {{ 'SERVICES.SAVE' | translate }}
+  </button>
+</mat-dialog-actions>

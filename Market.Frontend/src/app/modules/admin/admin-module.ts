@@ -23,6 +23,8 @@ import { ExchangeRatesComponent } from './finance/exchange-rates/exchange-rates.
 import { AdminSettingsComponent } from './admin-settings/admin-settings.component';
 import { ServiceCategoryUpsertComponent } from './catalogs/service-categories/service-category-upsert/service-category-upsert.component';
 import { ServiceCategoriesComponent } from './catalogs/service-categories/service-categories.component';
+import { ServicesComponent } from './catalogs/services/services.component';
+import { ServiceUpsertComponent } from './catalogs/services/service-upsert/service-upsert.component';
 
 
 
@@ -47,7 +49,9 @@ import { ServiceCategoriesComponent } from './catalogs/service-categories/servic
     ExchangeRatesComponent,
     AdminSettingsComponent,
     ServiceCategoryUpsertComponent,
-    ServiceCategoriesComponent
+    ServiceCategoriesComponent,
+    ServicesComponent,
+    ServiceUpsertComponent
   ],
   imports: [
     AdminRoutingModule,
