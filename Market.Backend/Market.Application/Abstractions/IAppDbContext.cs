@@ -12,6 +12,7 @@ public interface IAppDbContext
     DbSet<ServiceEntity> Services { get; }
     DbSet<VehicleMakeEntity> VehicleMakes { get; }
     DbSet<VehicleModelEntity> VehicleModels { get; }
+    DbSet<VehicleEntity> Vehicles { get; }
     DbSet<PromotionEntity> Promotions { get; }
     DbSet<MarketUserEntity> Users { get; }
     DbSet<RefreshTokenEntity> RefreshTokens { get; }
