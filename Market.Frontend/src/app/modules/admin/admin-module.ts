@@ -25,7 +25,10 @@ import { ServiceCategoryUpsertComponent } from './catalogs/service-categories/se
 import { ServiceCategoriesComponent } from './catalogs/service-categories/service-categories.component';
 import { ServicesComponent } from './catalogs/services/services.component';
 import { ServiceUpsertComponent } from './catalogs/services/service-upsert/service-upsert.component';
-
+import { VehicleMakesComponent } from './catalogs/vehicle-makes/vehicle-makes.component';
+import { VehicleModelsComponent } from './catalogs/vehicle-models/vehicle-models.component';
+import { VehicleMakeUpsertComponent } from './catalogs/vehicle-makes/vehicle-make-upsert/vehicle-make-upsert.component';
+import { VehicleModelUpsertComponent } from './catalogs/vehicle-models/vehicle-model-upsert/vehicle-model-upsert.component';
 
 
 
@@ -51,7 +54,11 @@ import { ServiceUpsertComponent } from './catalogs/services/service-upsert/servi
     ServiceCategoryUpsertComponent,
     ServiceCategoriesComponent,
     ServicesComponent,
-    ServiceUpsertComponent
+    ServiceUpsertComponent,
+    VehicleMakesComponent,
+    VehicleMakeUpsertComponent,
+    VehicleModelsComponent,
+    VehicleModelUpsertComponent
   ],
   imports: [
     AdminRoutingModule,
