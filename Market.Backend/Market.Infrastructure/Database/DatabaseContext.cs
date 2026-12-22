@@ -11,6 +11,7 @@ public partial class DatabaseContext : DbContext, IAppDbContext
     public DbSet<ServiceEntity> Services => Set<ServiceEntity>();
     public DbSet<VehicleMakeEntity> VehicleMakes => Set<VehicleMakeEntity>();
     public DbSet<VehicleModelEntity> VehicleModels => Set<VehicleModelEntity>();
+    public DbSet<VehicleEntity> Vehicles => Set<VehicleEntity>();
     public DbSet<ProductEntity> Products => Set<ProductEntity>();
     public DbSet<PromotionEntity> Promotions => Set<PromotionEntity>();
     public DbSet<MarketUserEntity> Users => Set<MarketUserEntity>();

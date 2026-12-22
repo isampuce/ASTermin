@@ -10,6 +10,12 @@ public sealed class DeleteVehicleModelCommandHandler(IAppDbContext context)
 
         if (model is null)
             throw new MarketNotFoundException("Model vozila nije pronađen.");
+      
+        var hasVehicles = await context.Vehicles
+            .AnyAsync(x => x.VehicleModelId == model.Id, ct);
+
+        if (hasVehicles)
+            throw new MarketConflictException($"Model {model.Name} ima vozila i ne može se obrisati.");
 
         context.VehicleModels.Remove(model);
         await context.SaveChangesAsync(ct);
