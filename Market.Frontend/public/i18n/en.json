@@ -321,6 +321,28 @@
     "LOAD_ERROR": "Models could not be loaded.",
     "DELETE_ERROR": "Model could not be deleted."
   },
+    "VEHICLES": {
+    "TITLE": "My vehicles",
+    "SEARCH": "Search vehicles",
+    "CREATE_TITLE": "New vehicle",
+    "EDIT_TITLE": "Edit vehicle",
+    "VEHICLE": "Vehicle",
+    "MAKE": "Make",
+    "MODEL": "Model",
+    "SELECT_MAKE_FIRST": "Select a make first.",
+    "YEAR": "Year of manufacture",
+    "LICENSE_PLATE": "License plate",
+    "ACTIONS": "Actions",
+    "SAVE": "Save",
+    "CANCEL": "Cancel",
+    "DELETE": "Delete",
+    "DELETE_CONFIRM": "Do you want to delete the vehicle \"{{name}}\"?",
+    "SAVED": "Vehicle saved.",
+    "DELETED": "Vehicle deleted.",
+    "NO_DATA": "No vehicles to display",
+    "LOAD_ERROR": "Vehicles could not be loaded.",
+    "DELETE_ERROR": "Vehicle could not be deleted."
+  },
   "PRODUCT_CATEGORIES": {
     "TITLE": "Product Categories",
     "SUBTITLE": "Manage product categories",

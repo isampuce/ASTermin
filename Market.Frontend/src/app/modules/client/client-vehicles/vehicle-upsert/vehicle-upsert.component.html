@@ -1,0 +1,60 @@
+<h2 mat-dialog-title>
+  {{ (vehicle ? 'VEHICLES.EDIT_TITLE' : 'VEHICLES.CREATE_TITLE') | translate }}
+</h2>
+
+<mat-dialog-content>
+  <form [formGroup]="form" (ngSubmit)="onSubmit()" id="vehicle-form">
+    @if (errorMessage) {
+      <p class="error-message">{{ errorMessage }}</p>
+    }
+
+    <mat-form-field appearance="outline">
+      <mat-label>{{ 'VEHICLES.MAKE' | translate }}</mat-label>
+      <mat-select formControlName="vehicleMakeId" (selectionChange)="onMakeChange($event.value)">
+        @for (make of makes; track make.id) {
+          <mat-option [value]="make.id">{{ make.name }}</mat-option>
+        }
+      </mat-select>
+      <mat-error><app-fit-field-error [control]="form.controls.vehicleMakeId" /></mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>{{ 'VEHICLES.MODEL' | translate }}</mat-label>
+      <mat-select formControlName="vehicleModelId">
+        @for (model of models; track model.id) {
+          <mat-option [value]="model.id">{{ model.name }}</mat-option>
+        }
+      </mat-select>
+      @if (!form.controls.vehicleMakeId.value) {
+        <mat-hint>{{ 'VEHICLES.SELECT_MAKE_FIRST' | translate }}</mat-hint>
+      }
+      <mat-error><app-fit-field-error [control]="form.controls.vehicleModelId" /></mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>{{ 'VEHICLES.YEAR' | translate }}</mat-label>
+      <input matInput type="number" formControlName="year" min="1950" [max]="maxYear" step="1" />
+      <mat-error>
+        <app-fit-field-error
+          [control]="form.controls.year"
+          [messages]="{ pattern: 'VALIDATION.INTEGER' }"
+        />
+      </mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>{{ 'VEHICLES.LICENSE_PLATE' | translate }}</mat-label>
+      <input matInput formControlName="licensePlate" maxlength="20" placeholder="A12-B-345" autocomplete="off" />
+      <mat-error><app-fit-field-error [control]="form.controls.licensePlate" /></mat-error>
+    </mat-form-field>
+  </form>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button type="button" (click)="onCancel()" [disabled]="isSaving">
+    {{ 'VEHICLES.CANCEL' | translate }}
+  </button>
+  <button mat-flat-button type="submit" form="vehicle-form" [disabled]="isSaving">
+    {{ 'VEHICLES.SAVE' | translate }}
+  </button>
+</mat-dialog-actions>

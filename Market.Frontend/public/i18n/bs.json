@@ -321,6 +321,28 @@
     "LOAD_ERROR": "Modeli se ne mogu učitati.",
     "DELETE_ERROR": "Model se ne može obrisati."
   },
+    "VEHICLES": {
+    "TITLE": "Moja vozila",
+    "SEARCH": "Pretraži vozila",
+    "CREATE_TITLE": "Novo vozilo",
+    "EDIT_TITLE": "Uredi vozilo",
+    "VEHICLE": "Vozilo",
+    "MAKE": "Marka",
+    "MODEL": "Model",
+    "SELECT_MAKE_FIRST": "Prvo izaberite marku.",
+    "YEAR": "Godina proizvodnje",
+    "LICENSE_PLATE": "Registarske oznake",
+    "ACTIONS": "Akcije",
+    "SAVE": "Sačuvaj",
+    "CANCEL": "Otkaži",
+    "DELETE": "Obriši",
+    "DELETE_CONFIRM": "Želite li obrisati vozilo \"{{name}}\"?",
+    "SAVED": "Vozilo je sačuvano.",
+    "DELETED": "Vozilo je obrisano.",
+    "NO_DATA": "Nema vozila za prikaz",
+    "LOAD_ERROR": "Vozila se ne mogu učitati.",
+    "DELETE_ERROR": "Vozilo se ne može obrisati."
+  },
   "PRODUCT_CATEGORIES": {
     "TITLE": "Kategorije Proizvoda",
     "SUBTITLE": "Upravljanje kategorijama proizvoda",
