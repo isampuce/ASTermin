@@ -14,7 +14,7 @@ import {PromotionUpsertComponent} from './catalogs/promotions/promotion-upsert/p
 import {OrderEditComponent} from './orders/order-edit/order-edit.component';
 import {ExchangeRatesComponent} from './finance/exchange-rates/exchange-rates.component';
 import {unsavedChangesGuard} from '../shared/guards/unsaved-changes.guard';
-
+import { ServiceCategoriesComponent } from './catalogs/service-categories/service-categories.component';
 const routes: Routes = [
   {
     path: '',
@@ -39,7 +39,11 @@ const routes: Routes = [
         path: 'product-categories',
         component: ProductCategoriesComponent,
       },
-
+      // SERVICE CATEGORIES
+      {
+        path: 'service-categories',
+        component: ServiceCategoriesComponent,
+      },
       // PROMOTIONS (baneri na početnoj stranici)
       {
         path: 'promotions',

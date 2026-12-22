@@ -59,7 +59,10 @@
       <div class="nav-section-title">
         {{ 'ADMIN_PANEL.MENU.CATALOG' | translate }}
       </div>
-
+      <a mat-list-item routerLink="/admin/service-categories" routerLinkActive="active">
+        <mat-icon matListItemIcon>build</mat-icon>
+        <span matListItemTitle>{{ 'SERVICE_CATEGORIES.TITLE' | translate }}</span>
+      </a>
       <a mat-list-item routerLink="/admin/product-categories" routerLinkActive="active">
         <mat-icon matListItemIcon>category</mat-icon>
         <span matListItemTitle>{{ 'ADMIN_PANEL.MENU.CATEGORIES' | translate }}</span>
