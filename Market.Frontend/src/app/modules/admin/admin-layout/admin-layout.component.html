@@ -67,6 +67,14 @@
         <mat-icon matListItemIcon>car_repair</mat-icon>
         <span matListItemTitle>{{ 'SERVICES.TITLE' | translate }}</span>
       </a>
+            <a mat-list-item routerLink="/admin/vehicle-makes" routerLinkActive="active">
+        <mat-icon matListItemIcon>directions_car</mat-icon>
+        <span matListItemTitle>{{ 'VEHICLE_MAKES.TITLE' | translate }}</span>
+      </a>
+      <a mat-list-item routerLink="/admin/vehicle-models" routerLinkActive="active">
+        <mat-icon matListItemIcon>commute</mat-icon>
+        <span matListItemTitle>{{ 'VEHICLE_MODELS.TITLE' | translate }}</span>
+      </a>
       <a mat-list-item routerLink="/admin/product-categories" routerLinkActive="active">
         <mat-icon matListItemIcon>category</mat-icon>
         <span matListItemTitle>{{ 'ADMIN_PANEL.MENU.CATEGORIES' | translate }}</span>

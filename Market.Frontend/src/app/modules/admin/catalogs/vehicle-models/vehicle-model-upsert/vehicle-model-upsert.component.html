@@ -1,0 +1,36 @@
+<h2 mat-dialog-title>
+  {{ (model ? 'VEHICLE_MODELS.EDIT_TITLE' : 'VEHICLE_MODELS.CREATE_TITLE') | translate }}
+</h2>
+
+<mat-dialog-content>
+  <form [formGroup]="form" (ngSubmit)="onSubmit()" id="vehicle-model-form">
+    @if (errorMessage) {
+      <p class="error-message">{{ errorMessage }}</p>
+    }
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>{{ 'VEHICLE_MODELS.NAME' | translate }}</mat-label>
+      <input matInput formControlName="name" maxlength="100" autocomplete="off" />
+      <mat-error><app-fit-field-error [control]="form.controls.name" /></mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>{{ 'VEHICLE_MODELS.MAKE' | translate }}</mat-label>
+      <mat-select formControlName="vehicleMakeId">
+        @for (make of makes; track make.id) {
+          <mat-option [value]="make.id">{{ make.name }}</mat-option>
+        }
+      </mat-select>
+      <mat-error><app-fit-field-error [control]="form.controls.vehicleMakeId" /></mat-error>
+    </mat-form-field>
+  </form>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button type="button" (click)="onCancel()" [disabled]="isSaving">
+    {{ 'VEHICLE_MODELS.CANCEL' | translate }}
+  </button>
+  <button mat-raised-button color="primary" type="submit" form="vehicle-model-form" [disabled]="isSaving">
+    {{ 'VEHICLE_MODELS.SAVE' | translate }}
+  </button>
+</mat-dialog-actions>

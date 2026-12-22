@@ -16,6 +16,16 @@ import {ExchangeRatesComponent} from './finance/exchange-rates/exchange-rates.co
 import {unsavedChangesGuard} from '../shared/guards/unsaved-changes.guard';
 import { ServiceCategoriesComponent } from './catalogs/service-categories/service-categories.component';
 import { ServicesComponent } from './catalogs/services/services.component';
+import { VehicleMakesComponent } from './catalogs/vehicle-makes/vehicle-makes.component';
+import { VehicleModelsComponent } from './catalogs/vehicle-models/vehicle-models.component';
+
+
+
+
+
+
+
+
 const routes: Routes = [
   {
     path: '',
@@ -49,6 +59,15 @@ const routes: Routes = [
       {
         path: 'services',
         component: ServicesComponent,
+      },
+            // VEHICLE MAKES AND MODELS
+      {
+        path: 'vehicle-makes',
+        component: VehicleMakesComponent,
+      },
+      {
+        path: 'vehicle-models',
+        component: VehicleModelsComponent,
       },
       // PROMOTIONS (baneri na početnoj stranici)
       {
