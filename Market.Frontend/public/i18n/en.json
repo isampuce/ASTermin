@@ -238,7 +238,18 @@
   },
   "ADMIN_SETTINGS": {
     "TITLE": "Settings",
-    "EMPTY": "Application settings go here (e.g. company details, default currency, business rules). Personal data and password are on the “My profile” page."
+        "SUBTITLE": "Booking rules of the workshop",
+    "DEPOSIT_PERCENT": "Deposit",
+    "DEPOSIT_PERCENT_HINT": "Part of the price the client pays when booking",
+    "REFUND_DEADLINE": "Refund deadline",
+    "REFUND_DEADLINE_HINT": "How many hours before the appointment a client can cancel and get the deposit back",
+    "REMINDER_TIME": "Reminder time",
+    "REMINDER_TIME_HINT": "When reminders for tomorrow's appointments are sent",
+    "UNPAID_EXPIRY": "Deposit payment deadline",
+    "UNPAID_EXPIRY_HINT": "An unpaid booking is cancelled after this time",
+    "SAVE": "Save",
+    "SAVED": "Settings saved.",
+    "LOAD_ERROR": "Settings could not be loaded."
   },
     "SERVICE_CATEGORIES": {
     "TITLE": "Service categories",

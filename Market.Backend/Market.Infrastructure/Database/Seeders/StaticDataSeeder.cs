@@ -1,4 +1,5 @@
 ﻿using Market.Domain.Entities.Finance;
+using Market.Domain.Entities.Catalog;
 
 namespace Market.Infrastructure.Database.Seeders;
 
@@ -15,6 +16,20 @@ public static class StaticDataSeeder
     public static void Seed(ModelBuilder modelBuilder)
     {
         SeedCurrencies(modelBuilder);
+        SeedWorkshopSettings(modelBuilder);
+    }
+    private static void SeedWorkshopSettings(ModelBuilder modelBuilder)
+    {
+        modelBuilder.Entity<WorkshopSettingsEntity>().HasData(
+            new WorkshopSettingsEntity
+            {
+                Id = 1,
+                DepositPercent = 20,
+                RefundDeadlineHours = 24,
+                ReminderTime = new TimeOnly(18, 0),
+                UnpaidExpiryMinutes = 30,
+                CreatedAtUtc = SeedDateUtc
+            });
     }
 
     /// <summary>

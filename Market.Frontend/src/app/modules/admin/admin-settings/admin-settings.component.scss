@@ -15,6 +15,18 @@
   color: #4a90e2;
 }
 
-mat-card-content p {
-  margin: 16px 0 0;
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.error-message {
+  color: #c62828;
 }
