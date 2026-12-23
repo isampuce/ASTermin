@@ -1,0 +1,108 @@
+<h2 mat-dialog-title>
+  {{ (mechanic ? 'MECHANICS.EDIT_TITLE' : 'MECHANICS.CREATE_TITLE') | translate }}
+</h2>
+
+<mat-dialog-content>
+  <form [formGroup]="form" (ngSubmit)="onSubmit()" id="mechanic-form">
+    @if (errorMessage) {
+      <p class="error-message">{{ errorMessage }}</p>
+    }
+
+    <div class="form-row">
+      <mat-form-field appearance="outline">
+        <mat-label>{{ 'MECHANICS.FIRSTNAME' | translate }}</mat-label>
+        <input matInput formControlName="firstname" maxlength="100" autocomplete="off" />
+        <mat-error><app-fit-field-error [control]="form.controls.firstname" /></mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>{{ 'MECHANICS.LASTNAME' | translate }}</mat-label>
+        <input matInput formControlName="lastname" maxlength="100" autocomplete="off" />
+        <mat-error><app-fit-field-error [control]="form.controls.lastname" /></mat-error>
+      </mat-form-field>
+    </div>
+
+    <div class="form-row">
+      <mat-form-field appearance="outline">
+        <mat-label>{{ 'MECHANICS.EMAIL' | translate }}</mat-label>
+        <input matInput type="email" formControlName="email" autocomplete="off" />
+        <mat-error><app-fit-field-error [control]="form.controls.email" /></mat-error>
+      </mat-form-field>
+
+      @if (!mechanic) {
+        <mat-form-field appearance="outline">
+          <mat-label>{{ 'MECHANICS.PASSWORD' | translate }}</mat-label>
+          <input matInput type="password" formControlName="password" autocomplete="new-password" />
+          <mat-error><app-fit-field-error [control]="form.controls.password" /></mat-error>
+        </mat-form-field>
+      }
+    </div>
+
+    <div class="form-row">
+      <mat-form-field appearance="outline">
+        <mat-label>{{ 'MECHANICS.PHONE' | translate }}</mat-label>
+        <input matInput formControlName="phone" maxlength="30" autocomplete="off" />
+        <mat-error><app-fit-field-error [control]="form.controls.phone" /></mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>{{ 'MECHANICS.SPECIALIZATION' | translate }}</mat-label>
+        <input matInput formControlName="specialization" maxlength="150" autocomplete="off" />
+        <mat-error><app-fit-field-error [control]="form.controls.specialization" /></mat-error>
+      </mat-form-field>
+    </div>
+
+    @if (mechanic) {
+      <mat-checkbox formControlName="isActive">
+        {{ 'MECHANICS.ACTIVE' | translate }}
+      </mat-checkbox>
+    }
+
+    <h3>{{ 'MECHANICS.WORKING_HOURS' | translate }}</h3>
+
+    <div formArrayName="workingHours">
+      @for (day of form.controls.workingHours.controls; track day.controls.dayOfWeek.value; let i = $index) {
+        <div class="day-row" [formGroupName]="i">
+          <mat-checkbox formControlName="isWorking" class="day-name">
+            {{ 'MECHANICS.DAYS.' + day.controls.dayOfWeek.value | translate }}
+          </mat-checkbox>
+
+          @if (day.controls.isWorking.value) {
+            <mat-form-field appearance="outline" subscriptSizing="dynamic">
+              <mat-label>{{ 'MECHANICS.FROM' | translate }}</mat-label>
+              <mat-select formControlName="startTime">
+                @for (time of times; track time) {
+                  <mat-option [value]="time">{{ time }}</mat-option>
+                }
+              </mat-select>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline" subscriptSizing="dynamic">
+              <mat-label>{{ 'MECHANICS.TO' | translate }}</mat-label>
+              <mat-select formControlName="endTime">
+                @for (time of times; track time) {
+                  <mat-option [value]="time">{{ time }}</mat-option>
+                }
+              </mat-select>
+            </mat-form-field>
+          } @else {
+            <span class="day-off">{{ 'MECHANICS.DAY_OFF' | translate }}</span>
+          }
+        </div>
+
+        @if (day.hasError('startBeforeEnd')) {
+          <p class="error-message">{{ 'MECHANICS.START_BEFORE_END' | translate }}</p>
+        }
+      }
+    </div>
+  </form>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button type="button" (click)="onCancel()" [disabled]="isSaving">
+    {{ 'MECHANICS.CANCEL' | translate }}
+  </button>
+  <button mat-raised-button color="primary" type="submit" form="mechanic-form" [disabled]="isSaving">
+    {{ 'MECHANICS.SAVE' | translate }}
+  </button>
+</mat-dialog-actions>

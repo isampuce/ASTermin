@@ -29,7 +29,8 @@ import { VehicleMakesComponent } from './catalogs/vehicle-makes/vehicle-makes.co
 import { VehicleModelsComponent } from './catalogs/vehicle-models/vehicle-models.component';
 import { VehicleMakeUpsertComponent } from './catalogs/vehicle-makes/vehicle-make-upsert/vehicle-make-upsert.component';
 import { VehicleModelUpsertComponent } from './catalogs/vehicle-models/vehicle-model-upsert/vehicle-model-upsert.component';
-
+import { MechanicsComponent } from './catalogs/mechanics/mechanics.component';
+import { MechanicUpsertComponent } from './catalogs/mechanics/mechanic-upsert/mechanic-upsert.component';
 
 
 
@@ -58,7 +59,9 @@ import { VehicleModelUpsertComponent } from './catalogs/vehicle-models/vehicle-m
     VehicleMakesComponent,
     VehicleMakeUpsertComponent,
     VehicleModelsComponent,
-    VehicleModelUpsertComponent
+    VehicleModelUpsertComponent,
+    MechanicsComponent,
+    MechanicUpsertComponent
   ],
   imports: [
     AdminRoutingModule,

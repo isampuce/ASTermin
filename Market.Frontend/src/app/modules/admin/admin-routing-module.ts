@@ -18,7 +18,7 @@ import { ServiceCategoriesComponent } from './catalogs/service-categories/servic
 import { ServicesComponent } from './catalogs/services/services.component';
 import { VehicleMakesComponent } from './catalogs/vehicle-makes/vehicle-makes.component';
 import { VehicleModelsComponent } from './catalogs/vehicle-models/vehicle-models.component';
-
+import { MechanicsComponent } from './catalogs/mechanics/mechanics.component';
 
 
 
@@ -68,6 +68,11 @@ const routes: Routes = [
       {
         path: 'vehicle-models',
         component: VehicleModelsComponent,
+      },
+            // MECHANICS
+      {
+        path: 'mechanics',
+        component: MechanicsComponent,
       },
       // PROMOTIONS (baneri na početnoj stranici)
       {

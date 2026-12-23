@@ -1,0 +1,47 @@
+form {
+  padding-top: 8px;
+}
+
+.form-row {
+  display: flex;
+  gap: 16px;
+
+  mat-form-field {
+    flex: 1;
+  }
+}
+
+.day-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 56px;
+  margin-bottom: 8px;
+
+  mat-form-field {
+    width: 130px;
+  }
+}
+
+.day-name {
+  width: 140px;
+}
+
+.day-off {
+  color: #666666;
+}
+
+.error-message {
+  color: #c62828;
+}
+
+@media (max-width: 600px) {
+  .form-row {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .day-row {
+    flex-wrap: wrap;
+  }
+}
