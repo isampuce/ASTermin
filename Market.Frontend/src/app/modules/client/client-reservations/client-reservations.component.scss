@@ -1,0 +1,39 @@
+@use '../client-page';
+
+.reservations-page {
+  @include client-page.page;
+}
+
+.page-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.page-title {
+  @include client-page.page-title;
+}
+
+.status-filter {
+  width: 100%;
+  max-width: 360px;
+}
+
+.state-card {
+  @include client-page.state-card;
+}
+
+.table-card {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+}
+
+.main-text {
+  font-weight: 600;
+}

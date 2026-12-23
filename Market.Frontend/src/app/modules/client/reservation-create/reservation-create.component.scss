@@ -1,0 +1,74 @@
+@use '../client-page';
+
+.reservation-page {
+  @include client-page.page;
+  max-width: 720px;
+}
+
+.page-title {
+  @include client-page.page-title;
+  margin-bottom: 24px;
+}
+
+.state-card {
+  @include client-page.state-card;
+}
+
+.form-card {
+  padding: 24px;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-row {
+  display: flex;
+  gap: 16px;
+
+  mat-form-field {
+    flex: 1;
+  }
+}
+
+.summary {
+  padding: 16px;
+  border-radius: 8px;
+  background: client-page.$light-blue;
+
+  div {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
+  }
+
+  p {
+    margin: 0;
+    font-size: 13px;
+    color: client-page.$text-light;
+  }
+}
+
+.deposit {
+  font-weight: 700;
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.error-message {
+  color: #c62828;
+}
+
+@media (max-width: 600px) {
+  .form-row {
+    flex-direction: column;
+    gap: 8px;
+  }
+}

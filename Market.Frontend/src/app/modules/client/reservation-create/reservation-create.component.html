@@ -1,0 +1,118 @@
+<div class="reservation-page">
+  <h1 class="page-title">
+    <mat-icon>event_available</mat-icon>
+    {{ 'RESERVATIONS.CREATE_TITLE' | translate }}
+  </h1>
+
+  @if (isLoading) {
+    <mat-spinner diameter="40"></mat-spinner>
+  } @else if (options && vehicles.length === 0) {
+    <mat-card class="state-card" appearance="outlined">
+      <mat-icon class="state-icon">directions_car</mat-icon>
+      <p>{{ 'RESERVATIONS.NO_VEHICLES' | translate }}</p>
+      <a mat-flat-button routerLink="/client/vehicles">
+        {{ 'RESERVATIONS.ADD_VEHICLE' | translate }}
+      </a>
+    </mat-card>
+  } @else {
+    @if (errorMessage) {
+      <p class="error-message">{{ errorMessage }}</p>
+    }
+
+    @if (options) {
+      <mat-card class="form-card" appearance="outlined">
+        <form [formGroup]="form" (ngSubmit)="onSubmit()">
+          <mat-form-field appearance="outline">
+            <mat-label>{{ 'RESERVATIONS.VEHICLE' | translate }}</mat-label>
+            <mat-select formControlName="vehicleId">
+              @for (vehicle of vehicles; track vehicle.id) {
+                <mat-option [value]="vehicle.id">
+                  {{ vehicle.vehicleMakeName }} {{ vehicle.vehicleModelName }} ({{ vehicle.licensePlate }})
+                </mat-option>
+              }
+            </mat-select>
+            <mat-error><app-fit-field-error [control]="form.controls.vehicleId" /></mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>{{ 'RESERVATIONS.SERVICES' | translate }}</mat-label>
+            <mat-select formControlName="serviceIds" multiple>
+              @for (service of services; track service.id) {
+                <mat-option [value]="service.id">
+                  {{ service.name }} ({{ service.durationMinutes }} min, {{ service.price | money }})
+                </mat-option>
+              }
+            </mat-select>
+            <mat-error><app-fit-field-error [control]="form.controls.serviceIds" /></mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>{{ 'RESERVATIONS.MECHANIC' | translate }}</mat-label>
+            <mat-select formControlName="mechanicId">
+              @for (mechanic of options.mechanics; track mechanic.id) {
+                <mat-option [value]="mechanic.id">
+                  {{ mechanic.name }}
+                  @if (mechanic.specialization) {
+                    ({{ mechanic.specialization }})
+                  }
+                </mat-option>
+              }
+            </mat-select>
+            <mat-error><app-fit-field-error [control]="form.controls.mechanicId" /></mat-error>
+          </mat-form-field>
+
+          <div class="form-row">
+            <mat-form-field appearance="outline">
+              <mat-label>{{ 'RESERVATIONS.DATE' | translate }}</mat-label>
+              <input matInput [matDatepicker]="datePicker" formControlName="date" [min]="today" />
+              <mat-datepicker-toggle matIconSuffix [for]="datePicker" />
+              <mat-datepicker #datePicker />
+              <mat-error><app-fit-field-error [control]="form.controls.date" /></mat-error>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline">
+              <mat-label>{{ 'RESERVATIONS.TIME' | translate }}</mat-label>
+              <mat-select formControlName="startTime">
+                @for (time of times; track time) {
+                  <mat-option [value]="time">{{ time }}</mat-option>
+                }
+              </mat-select>
+              <mat-error><app-fit-field-error [control]="form.controls.startTime" /></mat-error>
+            </mat-form-field>
+          </div>
+
+          <mat-form-field appearance="outline">
+            <mat-label>{{ 'RESERVATIONS.PROBLEM' | translate }}</mat-label>
+            <textarea matInput formControlName="problemDescription" maxlength="1000" rows="3"></textarea>
+            <mat-error><app-fit-field-error [control]="form.controls.problemDescription" /></mat-error>
+          </mat-form-field>
+
+          @if (selectedServices.length > 0) {
+            <div class="summary">
+              <div>
+                <span>{{ 'RESERVATIONS.DURATION' | translate }}</span>
+                <span>{{ totalDuration }} min</span>
+              </div>
+              <div>
+                <span>{{ 'RESERVATIONS.TOTAL' | translate }}</span>
+                <span>{{ totalAmount | money }}</span>
+              </div>
+              <div class="deposit">
+                <span>{{ 'RESERVATIONS.DEPOSIT' | translate }} ({{ options.depositPercent }} %)</span>
+                <span>{{ depositAmount | money }}</span>
+              </div>
+              <p>{{ 'RESERVATIONS.REFUND_NOTE' | translate: { hours: options.refundDeadlineHours } }}</p>
+            </div>
+          }
+
+          <div class="form-actions">
+            <a mat-button routerLink="/client/reservations">{{ 'RESERVATIONS.CANCEL' | translate }}</a>
+            <button mat-flat-button type="submit" [disabled]="isSaving">
+              {{ 'RESERVATIONS.SUBMIT' | translate }}
+            </button>
+          </div>
+        </form>
+      </mat-card>
+    }
+  }
+</div>

@@ -1,0 +1,143 @@
+import { formatDate } from '@angular/common';
+import { Component, inject, OnInit } from '@angular/core';
+import { FormControl, FormGroup, Validators } from '@angular/forms';
+import { Router } from '@angular/router';
+import { TranslateService } from '@ngx-translate/core';
+import { forkJoin } from 'rxjs';
+import { ReservationsApiService } from '../../../api-services/reservations/reservations-api.service';
+import { ReservationOptionsDto } from '../../../api-services/reservations/reservations-api.model';
+import { ServicesApiService } from '../../../api-services/services/services-api.service';
+import { ListServicesRequest, ServiceDto } from '../../../api-services/services/services-api.model';
+import { VehiclesApiService } from '../../../api-services/vehicles/vehicles-api.service';
+import { ListVehiclesRequest, VehicleDto } from '../../../api-services/vehicles/vehicles-api.model';
+import { BaseComponent } from '../../../core/components/base-classes/base-component';
+import { applyServerErrors } from '../../../core/forms/server-errors';
+import { allItemsPaging } from '../../../core/models/paging/paging-utils';
+import { ToasterService } from '../../../core/services/toaster.service';
+
+/** New reservation (/client/reservations/new). */
+@Component({
+  selector: 'app-reservation-create',
+  standalone: false,
+  templateUrl: './reservation-create.component.html',
+  styleUrl: './reservation-create.component.scss',
+})
+export class ReservationCreateComponent extends BaseComponent implements OnInit {
+  private api = inject(ReservationsApiService);
+  private vehiclesApi = inject(VehiclesApiService);
+  private servicesApi = inject(ServicesApiService);
+  private router = inject(Router);
+  private toaster = inject(ToasterService);
+  private translate = inject(TranslateService);
+
+  readonly today = new Date();
+  readonly times = createTimes();
+
+  vehicles: VehicleDto[] = [];
+  services: ServiceDto[] = [];
+  options: ReservationOptionsDto | null = null;
+  isSaving = false;
+
+  form = new FormGroup({
+    vehicleId: new FormControl<number | null>(null, [Validators.required]),
+    serviceIds: new FormControl<number[]>([], {
+      nonNullable: true,
+      validators: [Validators.required],
+    }),
+    mechanicId: new FormControl<number | null>(null, [Validators.required]),
+    date: new FormControl<Date | null>(null, [Validators.required]),
+    startTime: new FormControl<string | null>(null, [Validators.required]),
+    problemDescription: new FormControl('', {
+      nonNullable: true,
+      validators: [Validators.maxLength(1000)],
+    }),
+  });
+
+  ngOnInit(): void {
+    this.startLoading();
+
+    const vehiclesRequest = new ListVehiclesRequest();
+    vehiclesRequest.paging = allItemsPaging;
+
+    const servicesRequest = new ListServicesRequest();
+    servicesRequest.paging = allItemsPaging;
+
+    // The page is shown when all three responses arrive
+    forkJoin({
+      vehicles: this.vehiclesApi.list(vehiclesRequest),
+      services: this.servicesApi.list(servicesRequest),
+      options: this.api.getOptions(),
+    }).subscribe({
+      next: ({ vehicles, services, options }) => {
+        this.vehicles = vehicles.items;
+        this.services = services.items.filter((x) => x.isEnabled);
+        this.options = options;
+        this.stopLoading();
+      },
+      error: () => this.stopLoading(this.translate.instant('RESERVATIONS.LOAD_ERROR')),
+    });
+  }
+
+  get selectedServices(): ServiceDto[] {
+    const ids = this.form.controls.serviceIds.value;
+    return this.services.filter((x) => ids.includes(x.id));
+  }
+
+  get totalDuration(): number {
+    return this.selectedServices.reduce((sum, x) => sum + x.durationMinutes, 0);
+  }
+
+  get totalAmount(): number {
+    return this.selectedServices.reduce((sum, x) => sum + x.price, 0);
+  }
+
+  // Only for display, the server calculates the real amount
+  get depositAmount(): number {
+    return (this.totalAmount * (this.options?.depositPercent ?? 0)) / 100;
+  }
+
+  onSubmit(): void {
+    if (this.form.invalid || this.isSaving) {
+      this.form.markAllAsTouched();
+      return;
+    }
+
+    this.isSaving = true;
+    this.errorMessage = null;
+
+    // The form is valid here, so the required fields are not null
+    const value = this.form.getRawValue();
+
+    this.api
+      .create({
+        vehicleId: value.vehicleId!,
+        mechanicId: value.mechanicId!,
+        serviceIds: value.serviceIds,
+        date: formatDate(value.date!, 'yyyy-MM-dd', 'en'),
+        startTime: value.startTime!,
+        problemDescription: value.problemDescription,
+      })
+      .subscribe({
+        next: () => {
+          this.toaster.success(this.translate.instant('RESERVATIONS.CREATED'));
+          this.router.navigate(['/client/reservations']);
+        },
+        error: (err) => {
+          this.isSaving = false;
+          this.errorMessage = applyServerErrors(this.form, err);
+        },
+      });
+  }
+}
+
+/** Every half hour from 06:00 to 21:30. */
+function createTimes(): string[] {
+  const times: string[] = [];
+
+  for (let hour = 6; hour < 22; hour++) {
+    const text = String(hour).padStart(2, '0');
+    times.push(`${text}:00`, `${text}:30`);
+  }
+
+  return times;
+}

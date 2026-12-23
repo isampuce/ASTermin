@@ -15,6 +15,10 @@ public sealed class DeleteVehicleCommandHandler(IAppDbContext context, IAppCurre
         if (vehicle is null)
             throw new MarketNotFoundException("Vozilo nije pronađeno.");
 
+        // The vehicle is needed in the reservation history
+        if (await context.Reservations.AnyAsync(x => x.VehicleId == vehicle.Id, ct))
+            throw new MarketConflictException("Vozilo ima rezervacije i ne može se obrisati.");
+
         context.Vehicles.Remove(vehicle);
         await context.SaveChangesAsync(ct);
 

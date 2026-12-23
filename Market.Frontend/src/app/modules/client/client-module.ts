@@ -8,6 +8,8 @@ import {ClientOrdersComponent} from './client-orders/client-orders.component';
 import {ClientOrderDetailsComponent} from './client-order-details/client-order-details.component';
 import { ClientVehiclesComponent } from './client-vehicles/client-vehicles.component';
 import { VehicleUpsertComponent } from './client-vehicles/vehicle-upsert/vehicle-upsert.component';
+import { ClientReservationsComponent } from './client-reservations/client-reservations.component';
+import { ReservationCreateComponent } from './reservation-create/reservation-create.component';
 import {AccountModule} from '../account/account-module';
 
 
@@ -18,7 +20,9 @@ import {AccountModule} from '../account/account-module';
     ClientOrdersComponent,
     ClientOrderDetailsComponent,
     ClientVehiclesComponent,
-    VehicleUpsertComponent
+    VehicleUpsertComponent,
+    ClientReservationsComponent,
+    ReservationCreateComponent
   ],
   imports: [
     SharedModule,
