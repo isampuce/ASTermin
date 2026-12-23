@@ -395,6 +395,40 @@
       "6": "Subota"
     }
   },
+    "RESERVATIONS": {
+    "TITLE": "Moje rezervacije",
+    "CREATE_TITLE": "Nova rezervacija",
+    "VEHICLE": "Vozilo",
+    "SERVICES": "Usluge",
+    "MECHANIC": "Mehaničar",
+    "DATE": "Datum",
+    "TIME": "Vrijeme",
+    "APPOINTMENT": "Termin",
+    "PROBLEM": "Opis kvara",
+    "DURATION": "Trajanje",
+    "TOTAL": "Ukupno",
+    "DEPOSIT": "Kapara",
+    "REFUND_NOTE": "Kaparu dobijate nazad ako otkažete najkasnije {{hours}} h prije termina.",
+    "STATUS": "Status",
+    "ALL_STATUSES": "Svi statusi",
+    "SUBMIT": "Rezerviši",
+    "CANCEL": "Odustani",
+    "CREATED": "Termin je rezervisan.",
+    "NO_DATA": "Nema rezervacija za prikaz",
+    "NO_VEHICLES": "Prvo dodajte vozilo za koje pravite rezervaciju.",
+    "ADD_VEHICLE": "Dodaj vozilo",
+    "LOAD_ERROR": "Podaci se ne mogu učitati.",
+    "STATUSES": {
+      "1": "Čeka uplatu",
+      "2": "Čeka potvrdu",
+      "3": "Potvrđena",
+      "4": "Odbijena",
+      "5": "Otkazana",
+      "6": "U radu",
+      "7": "Završena",
+      "8": "Vozilo preuzeto"
+    }
+  },
   "PRODUCT_CATEGORIES": {
     "TITLE": "Kategorije Proizvoda",
     "SUBTITLE": "Upravljanje kategorijama proizvoda",

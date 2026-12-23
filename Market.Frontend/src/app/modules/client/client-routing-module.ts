@@ -5,6 +5,8 @@ import { ClientHomeComponent } from './client-home/client-home.component';
 import { ClientOrdersComponent } from './client-orders/client-orders.component';
 import { ClientOrderDetailsComponent } from './client-order-details/client-order-details.component';
 import { ClientVehiclesComponent } from './client-vehicles/client-vehicles.component';
+import { ClientReservationsComponent } from './client-reservations/client-reservations.component';
+import { ReservationCreateComponent } from './reservation-create/reservation-create.component';
 import { MyProfileComponent } from '../account/my-profile/my-profile.component';
 
 // Rute ispod /client (guard u app-routing-module.ts: bilo koji prijavljeni korisnik)
@@ -18,6 +20,8 @@ const routes: Routes = [
       { path: 'orders', component: ClientOrdersComponent },
       { path: 'orders/:id', component: ClientOrderDetailsComponent },
       { path: 'vehicles', component: ClientVehiclesComponent },
+            { path: 'reservations', component: ClientReservationsComponent },
+      { path: 'reservations/new', component: ReservationCreateComponent },
       // ista stranica kao /admin/profile (deklarisana u AccountModule)
       { path: 'profile', component: MyProfileComponent },
     ]

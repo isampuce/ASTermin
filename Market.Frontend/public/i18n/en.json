@@ -395,6 +395,40 @@
       "6": "Saturday"
     }
   },
+    "RESERVATIONS": {
+    "TITLE": "My reservations",
+    "CREATE_TITLE": "New reservation",
+    "VEHICLE": "Vehicle",
+    "SERVICES": "Services",
+    "MECHANIC": "Mechanic",
+    "DATE": "Date",
+    "TIME": "Time",
+    "APPOINTMENT": "Appointment",
+    "PROBLEM": "Problem description",
+    "DURATION": "Duration",
+    "TOTAL": "Total",
+    "DEPOSIT": "Deposit",
+    "REFUND_NOTE": "The deposit is refunded if you cancel at least {{hours}} h before the appointment.",
+    "STATUS": "Status",
+    "ALL_STATUSES": "All statuses",
+    "SUBMIT": "Book",
+    "CANCEL": "Cancel",
+    "CREATED": "The appointment is booked.",
+    "NO_DATA": "No reservations to display",
+    "NO_VEHICLES": "First add the vehicle you want to book for.",
+    "ADD_VEHICLE": "Add vehicle",
+    "LOAD_ERROR": "Data could not be loaded.",
+    "STATUSES": {
+      "1": "Awaiting payment",
+      "2": "Awaiting confirmation",
+      "3": "Confirmed",
+      "4": "Rejected",
+      "5": "Cancelled",
+      "6": "In progress",
+      "7": "Completed",
+      "8": "Vehicle picked up"
+    }
+  },
   "PRODUCT_CATEGORIES": {
     "TITLE": "Product Categories",
     "SUBTITLE": "Manage product categories",
