@@ -80,6 +80,8 @@
             <textarea matInput formControlName="problemDescription" maxlength="1000" rows="3"></textarea>
             <mat-error><app-fit-field-error [control]="form.controls.problemDescription" /></mat-error>
           </mat-form-field>
+          
+          <app-image-picker (filesChange)="images = $event" />
 
           @if (selectedServices.length > 0) {
             <div class="summary">

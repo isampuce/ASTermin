@@ -1,0 +1,34 @@
+<input #fileInput type="file" hidden multiple [accept]="accept" (change)="onFilesSelected(fileInput)" />
+
+<button
+  mat-stroked-button
+  type="button"
+  [disabled]="images.length >= maxImages"
+  (click)="fileInput.click()"
+>
+  <mat-icon>add_photo_alternate</mat-icon>
+  {{ 'RESERVATIONS.ADD_IMAGES' | translate }}
+</button>
+
+<p class="hint">
+  {{ 'RESERVATIONS.IMAGES_HINT' | translate: { count: maxImages, size: maxSizeMb } }}
+</p>
+
+@if (errorMessage) {
+  <p class="error-message">{{ errorMessage }}</p>
+}
+
+<div class="images">
+  @for (image of images; track image.previewUrl) {
+    <div class="image">
+      <img [src]="image.previewUrl" [alt]="image.file.name" />
+      <button
+        type="button"
+        [attr.aria-label]="'RESERVATIONS.REMOVE_IMAGE' | translate"
+        (click)="remove(image)"
+      >
+        <mat-icon>close</mat-icon>
+      </button>
+    </div>
+  }
+</div>

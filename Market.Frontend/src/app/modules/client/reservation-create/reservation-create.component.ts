@@ -2,7 +2,7 @@ import { Component, inject, OnInit, ViewChild } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { TranslateService } from '@ngx-translate/core';
-import { forkJoin } from 'rxjs';
+import { catchError, concatMap, forkJoin, from, map, Observable, of, switchMap, toArray } from 'rxjs';
 import { ReservationsApiService } from '../../../api-services/reservations/reservations-api.service';
 import { ReservationOptionsDto } from '../../../api-services/reservations/reservations-api.model';
 import { ServicesApiService } from '../../../api-services/services/services-api.service';
@@ -35,6 +35,7 @@ export class ReservationCreateComponent extends BaseComponent implements OnInit 
   vehicles: VehicleDto[] = [];
   services: ServiceDto[] = [];
   options: ReservationOptionsDto | null = null;
+  images: File[] = [];
   isSaving = false;
 
   form = new FormGroup({
@@ -120,9 +121,15 @@ export class ReservationCreateComponent extends BaseComponent implements OnInit 
         startTime: value.startTime!,
         problemDescription: value.problemDescription,
       })
+      .pipe(switchMap(({ id }) => this.uploadImages(id)))
       .subscribe({
-        next: () => {
-          this.toaster.success(this.translate.instant('RESERVATIONS.CREATED'));
+        next: (allUploaded) => {
+          if (allUploaded) {
+            this.toaster.success(this.translate.instant('RESERVATIONS.CREATED'));
+          } else {
+            this.toaster.warning(this.translate.instant('RESERVATIONS.IMAGES_FAILED'));
+          }
+
           this.router.navigate(['/client/reservations']);
         },
         error: (err) => {
@@ -132,5 +139,19 @@ export class ReservationCreateComponent extends BaseComponent implements OnInit 
           this.slotPicker?.load();
         },
       });
+  }
+
+  // Uploads images one by one. The reservation stays saved even if an image fails.
+  private uploadImages(reservationId: number): Observable<boolean> {
+    return from(this.images).pipe(
+      concatMap((file) =>
+        this.api.uploadImage(reservationId, file).pipe(
+          map(() => true),
+          catchError(() => of(false)),
+        ),
+      ),
+      toArray(),
+      map((results) => results.every((x) => x)),
+    );
   }
 }

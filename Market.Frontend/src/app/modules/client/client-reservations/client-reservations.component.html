@@ -55,7 +55,16 @@
 
         <ng-container matColumnDef="services">
           <th mat-header-cell *matHeaderCellDef>{{ 'RESERVATIONS.SERVICES' | translate }}</th>
-          <td mat-cell *matCellDef="let reservation">{{ reservation.services.join(', ') }}</td>
+          <td mat-cell *matCellDef="let reservation">
+            <div>{{ reservation.services.join(', ') }}</div>
+            <div class="images">
+              @for (imageUrl of reservation.imageUrls; track imageUrl) {
+                <a [href]="imageUrl | apiUrl" target="_blank" rel="noopener">
+                  <img [src]="imageUrl | apiUrl" [alt]="'RESERVATIONS.IMAGE' | translate" />
+                </a>
+              }
+            </div>
+          </td>
         </ng-container>
 
         <ng-container matColumnDef="mechanic">

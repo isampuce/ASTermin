@@ -29,6 +29,7 @@ export interface ReservationDto {
   services: string[];
   totalAmount: number;
   depositAmount: number;
+  imageUrls: string[];
 }
 
 export type ListReservationsResponse = PageResult<ReservationDto>;
