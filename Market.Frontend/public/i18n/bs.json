@@ -418,6 +418,11 @@
     "NO_VEHICLES": "Prvo dodajte vozilo za koje pravite rezervaciju.",
     "ADD_VEHICLE": "Dodaj vozilo",
     "LOAD_ERROR": "Podaci se ne mogu učitati.",
+    "PREVIOUS_WEEK": "Prethodna sedmica",
+    "NEXT_WEEK": "Sljedeća sedmica",
+    "NO_SLOTS": "Nema termina",
+    "SLOT_HINT": "Izaberite usluge i mehaničara da vidite slobodne termine.",
+    "SLOT_REQUIRED": "Izaberite termin.",
     "STATUSES": {
       "1": "Čeka uplatu",
       "2": "Čeka potvrdu",

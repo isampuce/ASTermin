@@ -61,25 +61,19 @@
             <mat-error><app-fit-field-error [control]="form.controls.mechanicId" /></mat-error>
           </mat-form-field>
 
-          <div class="form-row">
-            <mat-form-field appearance="outline">
-              <mat-label>{{ 'RESERVATIONS.DATE' | translate }}</mat-label>
-              <input matInput [matDatepicker]="datePicker" formControlName="date" [min]="today" />
-              <mat-datepicker-toggle matIconSuffix [for]="datePicker" />
-              <mat-datepicker #datePicker />
-              <mat-error><app-fit-field-error [control]="form.controls.date" /></mat-error>
-            </mat-form-field>
+                   @if (form.controls.mechanicId.value && form.controls.serviceIds.value.length > 0) {
+            <app-slot-picker
+              [mechanicId]="form.controls.mechanicId.value"
+              [serviceIds]="form.controls.serviceIds.value"
+              (slotChange)="onSlotChange($event)"
+            />
+          } @else {
+            <p class="slot-hint">{{ 'RESERVATIONS.SLOT_HINT' | translate }}</p>
+          }
 
-            <mat-form-field appearance="outline">
-              <mat-label>{{ 'RESERVATIONS.TIME' | translate }}</mat-label>
-              <mat-select formControlName="startTime">
-                @for (time of times; track time) {
-                  <mat-option [value]="time">{{ time }}</mat-option>
-                }
-              </mat-select>
-              <mat-error><app-fit-field-error [control]="form.controls.startTime" /></mat-error>
-            </mat-form-field>
-          </div>
+          @if (form.controls.startTime.touched && form.controls.startTime.invalid) {
+            <p class="error-message">{{ 'RESERVATIONS.SLOT_REQUIRED' | translate }}</p>
+          }
 
           <mat-form-field appearance="outline">
             <mat-label>{{ 'RESERVATIONS.PROBLEM' | translate }}</mat-label>

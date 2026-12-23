@@ -1,0 +1,51 @@
+<div class="week-header">
+  <button
+    mat-icon-button
+    type="button"
+    [disabled]="weekOffset === 0"
+    [attr.aria-label]="'RESERVATIONS.PREVIOUS_WEEK' | translate"
+    (click)="changeWeek(-1)"
+  >
+    <mat-icon>chevron_left</mat-icon>
+  </button>
+
+  @if (days.length > 0) {
+    <span>{{ days[0].date | date: 'dd.MM.' }} - {{ days[days.length - 1].date | date: 'dd.MM.yyyy' }}</span>
+  }
+
+  <button
+    mat-icon-button
+    type="button"
+    [attr.aria-label]="'RESERVATIONS.NEXT_WEEK' | translate"
+    (click)="changeWeek(1)"
+  >
+    <mat-icon>chevron_right</mat-icon>
+  </button>
+</div>
+
+@if (errorMessage) {
+  <p class="error-message">{{ errorMessage }}</p>
+} @else {
+  <div class="week" [class.loading]="isLoading">
+    @for (day of days; track day.date) {
+      <div class="day">
+        <div class="day-name">{{ 'MECHANICS.DAYS.' + dayOfWeek(day.date) | translate }}</div>
+        <div class="day-date">{{ day.date | date: 'dd.MM.' }}</div>
+
+        @for (slot of day.slots; track slot) {
+          <button
+            type="button"
+            class="slot"
+            [class.selected]="isSelected(day.date, slot)"
+            [disabled]="isLoading"
+            (click)="select({ date: day.date, time: slot })"
+          >
+            {{ slot.slice(0, 5) }}
+          </button>
+        } @empty {
+          <span class="no-slots">{{ 'RESERVATIONS.NO_SLOTS' | translate }}</span>
+        }
+      </div>
+    }
+  </div>
+}

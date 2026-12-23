@@ -1,5 +1,4 @@
-import { formatDate } from '@angular/common';
-import { Component, inject, OnInit } from '@angular/core';
+import { Component, inject, OnInit, ViewChild } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { TranslateService } from '@ngx-translate/core';
@@ -14,6 +13,7 @@ import { BaseComponent } from '../../../core/components/base-classes/base-compon
 import { applyServerErrors } from '../../../core/forms/server-errors';
 import { allItemsPaging } from '../../../core/models/paging/paging-utils';
 import { ToasterService } from '../../../core/services/toaster.service';
+import { SelectedSlot, SlotPickerComponent } from './slot-picker/slot-picker.component';
 
 /** New reservation (/client/reservations/new). */
 @Component({
@@ -30,8 +30,7 @@ export class ReservationCreateComponent extends BaseComponent implements OnInit 
   private toaster = inject(ToasterService);
   private translate = inject(TranslateService);
 
-  readonly today = new Date();
-  readonly times = createTimes();
+  @ViewChild(SlotPickerComponent) slotPicker?: SlotPickerComponent;
 
   vehicles: VehicleDto[] = [];
   services: ServiceDto[] = [];
@@ -45,7 +44,7 @@ export class ReservationCreateComponent extends BaseComponent implements OnInit 
       validators: [Validators.required],
     }),
     mechanicId: new FormControl<number | null>(null, [Validators.required]),
-    date: new FormControl<Date | null>(null, [Validators.required]),
+    date: new FormControl<string | null>(null, [Validators.required]),
     startTime: new FormControl<string | null>(null, [Validators.required]),
     problemDescription: new FormControl('', {
       nonNullable: true,
@@ -96,6 +95,10 @@ export class ReservationCreateComponent extends BaseComponent implements OnInit 
     return (this.totalAmount * (this.options?.depositPercent ?? 0)) / 100;
   }
 
+  onSlotChange(slot: SelectedSlot | null): void {
+    this.form.patchValue({ date: slot?.date ?? null, startTime: slot?.time ?? null });
+  }
+
   onSubmit(): void {
     if (this.form.invalid || this.isSaving) {
       this.form.markAllAsTouched();
@@ -113,7 +116,7 @@ export class ReservationCreateComponent extends BaseComponent implements OnInit 
         vehicleId: value.vehicleId!,
         mechanicId: value.mechanicId!,
         serviceIds: value.serviceIds,
-        date: formatDate(value.date!, 'yyyy-MM-dd', 'en'),
+        date: value.date!,
         startTime: value.startTime!,
         problemDescription: value.problemDescription,
       })
@@ -125,19 +128,9 @@ export class ReservationCreateComponent extends BaseComponent implements OnInit 
         error: (err) => {
           this.isSaving = false;
           this.errorMessage = applyServerErrors(this.form, err);
+          // Someone else may have taken the appointment, so show the current ones
+          this.slotPicker?.load();
         },
       });
   }
-}
-
-/** Every half hour from 06:00 to 21:30. */
-function createTimes(): string[] {
-  const times: string[] = [];
-
-  for (let hour = 6; hour < 22; hour++) {
-    const text = String(hour).padStart(2, '0');
-    times.push(`${text}:00`, `${text}:30`);
-  }
-
-  return times;
 }

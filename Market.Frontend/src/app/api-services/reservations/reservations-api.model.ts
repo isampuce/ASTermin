@@ -44,6 +44,16 @@ export interface ReservationOptionsDto {
   refundDeadlineHours: number;
   mechanics: ReservationMechanicDto[];
 }
+export interface ListAvailableSlotsRequest {
+  mechanicId: number;
+  serviceIds: number[];
+  fromDate: string;
+}
+
+export interface AvailableDayDto {
+  date: string;
+  slots: string[];
+}
 
 export interface CreateReservationCommand {
   vehicleId: number;
