@@ -418,6 +418,11 @@
     "NO_VEHICLES": "First add the vehicle you want to book for.",
     "ADD_VEHICLE": "Add vehicle",
     "LOAD_ERROR": "Data could not be loaded.",
+    "PREVIOUS_WEEK": "Previous week",
+    "NEXT_WEEK": "Next week",
+    "NO_SLOTS": "No free times",
+    "SLOT_HINT": "Select services and a mechanic to see free appointments.",
+    "SLOT_REQUIRED": "Select an appointment.",
     "STATUSES": {
       "1": "Awaiting payment",
       "2": "Awaiting confirmation",

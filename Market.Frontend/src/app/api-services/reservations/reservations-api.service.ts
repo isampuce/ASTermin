@@ -5,7 +5,9 @@ import { environment } from '../../../environments/environment';
 import { buildHttpParams } from '../../core/models/build-http-params';
 import { CreatedResponse } from '../../core/models/created-response';
 import {
+    AvailableDayDto,
   CreateReservationCommand,
+  ListAvailableSlotsRequest,
   ListReservationsRequest,
   ListReservationsResponse,
   ReservationOptionsDto,
@@ -25,6 +27,11 @@ export class ReservationsApiService {
 
   getOptions(): Observable<ReservationOptionsDto> {
     return this.http.get<ReservationOptionsDto>(`${this.baseUrl}/options`);
+  }
+
+  listAvailableSlots(request: ListAvailableSlotsRequest): Observable<AvailableDayDto[]> {
+    const params = buildHttpParams(request);
+    return this.http.get<AvailableDayDto[]>(`${this.baseUrl}/available-slots`, { params });
   }
 
   create(command: CreateReservationCommand): Observable<CreatedResponse> {

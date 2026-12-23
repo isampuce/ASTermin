@@ -2,7 +2,7 @@
 
 .reservation-page {
   @include client-page.page;
-  max-width: 720px;
+  max-width: 860px;
 }
 
 .page-title {
@@ -24,15 +24,9 @@ form {
   gap: 8px;
 }
 
-.form-row {
-  display: flex;
-  gap: 16px;
-
-  mat-form-field {
-    flex: 1;
-  }
+.slot-hint {
+  color: client-page.$text-light;
 }
-
 .summary {
   padding: 16px;
   border-radius: 8px;
@@ -64,11 +58,4 @@ form {
 
 .error-message {
   color: #c62828;
-}
-
-@media (max-width: 600px) {
-  .form-row {
-    flex-direction: column;
-    gap: 8px;
-  }
 }
