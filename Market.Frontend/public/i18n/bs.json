@@ -238,7 +238,18 @@
   },
   "ADMIN_SETTINGS": {
     "TITLE": "Postavke",
-    "EMPTY": "Ovdje dolaze postavke aplikacije (npr. podaci o firmi, podrazumijevana valuta, pravila poslovanja). Lični podaci i lozinka su na stranici „Moj profil”."
+    "SUBTITLE": "Pravila za rezervacije u radionici",
+    "DEPOSIT_PERCENT": "Kapara",
+    "DEPOSIT_PERCENT_HINT": "Dio cijene koji klijent plati pri rezervaciji",
+    "REFUND_DEADLINE": "Rok za povrat novca",
+    "REFUND_DEADLINE_HINT": "Koliko sati prije termina klijent može otkazati i dobiti kaparu nazad",
+    "REMINDER_TIME": "Vrijeme podsjetnika",
+    "REMINDER_TIME_HINT": "Kad se šalje podsjetnik za sutrašnje termine",
+    "UNPAID_EXPIRY": "Rok za plaćanje kapare",
+    "UNPAID_EXPIRY_HINT": "Poslije ovog vremena neplaćena rezervacija se otkazuje",
+    "SAVE": "Sačuvaj",
+    "SAVED": "Postavke su sačuvane.",
+    "LOAD_ERROR": "Postavke se ne mogu učitati."
   },
     "SERVICE_CATEGORIES": {
     "TITLE": "Kategorije usluga",

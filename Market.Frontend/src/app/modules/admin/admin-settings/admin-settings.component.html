@@ -3,10 +3,61 @@
     <mat-card-header>
       <mat-icon mat-card-avatar class="avatar-icon">settings</mat-icon>
       <mat-card-title>{{ 'ADMIN_SETTINGS.TITLE' | translate }}</mat-card-title>
+      <mat-card-subtitle>{{ 'ADMIN_SETTINGS.SUBTITLE' | translate }}</mat-card-subtitle>
     </mat-card-header>
 
     <mat-card-content>
-      <p>{{ 'ADMIN_SETTINGS.EMPTY' | translate }}</p>
+      @if (errorMessage) {
+        <p class="error-message">{{ errorMessage }}</p>
+      }
+
+      @if (isLoading) {
+        <mat-spinner diameter="40"></mat-spinner>
+      } @else if (isLoaded) {
+        <form [formGroup]="form" (ngSubmit)="onSubmit()">
+          <mat-form-field appearance="outline">
+            <mat-label>{{ 'ADMIN_SETTINGS.DEPOSIT_PERCENT' | translate }}</mat-label>
+            <input matInput type="number" formControlName="depositPercent" min="1" max="100" />
+            <span matTextSuffix>%</span>
+            <mat-hint>{{ 'ADMIN_SETTINGS.DEPOSIT_PERCENT_HINT' | translate }}</mat-hint>
+            <mat-error><app-fit-field-error [control]="form.controls.depositPercent" /></mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>{{ 'ADMIN_SETTINGS.REFUND_DEADLINE' | translate }}</mat-label>
+            <input matInput type="number" formControlName="refundDeadlineHours" min="0" max="168" />
+            <span matTextSuffix>h</span>
+            <mat-hint>{{ 'ADMIN_SETTINGS.REFUND_DEADLINE_HINT' | translate }}</mat-hint>
+            <mat-error><app-fit-field-error [control]="form.controls.refundDeadlineHours" /></mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>{{ 'ADMIN_SETTINGS.REMINDER_TIME' | translate }}</mat-label>
+            <mat-select formControlName="reminderTime">
+              @for (time of times; track time) {
+                <mat-option [value]="time">{{ time }}</mat-option>
+              }
+            </mat-select>
+            <mat-hint>{{ 'ADMIN_SETTINGS.REMINDER_TIME_HINT' | translate }}</mat-hint>
+            <mat-error><app-fit-field-error [control]="form.controls.reminderTime" /></mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>{{ 'ADMIN_SETTINGS.UNPAID_EXPIRY' | translate }}</mat-label>
+            <input matInput type="number" formControlName="unpaidExpiryMinutes" min="5" max="1440" />
+            <span matTextSuffix>min</span>
+            <mat-hint>{{ 'ADMIN_SETTINGS.UNPAID_EXPIRY_HINT' | translate }}</mat-hint>
+            <mat-error><app-fit-field-error [control]="form.controls.unpaidExpiryMinutes" /></mat-error>
+          </mat-form-field>
+
+          <div class="form-actions">
+            <button mat-raised-button color="primary" type="submit" [disabled]="isSaving">
+              <mat-icon>save</mat-icon>
+              {{ 'ADMIN_SETTINGS.SAVE' | translate }}
+            </button>
+          </div>
+        </form>
+      }
     </mat-card-content>
   </mat-card>
 </div>
