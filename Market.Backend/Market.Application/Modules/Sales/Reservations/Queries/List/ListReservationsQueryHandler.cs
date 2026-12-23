@@ -32,7 +32,8 @@ public sealed class ListReservationsQueryHandler(IAppDbContext context, IAppCurr
                 MechanicName = x.Mechanic!.User!.Firstname + " " + x.Mechanic.User.Lastname,
                 Services = x.Items.OrderBy(i => i.ServiceName).Select(i => i.ServiceName).ToList(),
                 TotalAmount = x.TotalAmount,
-                DepositAmount = x.DepositAmount
+                DepositAmount = x.DepositAmount,
+                ImageUrls = x.Images.OrderBy(i => i.Id).Select(i => i.ImageUrl).ToList()
             });
 
         return await PageResult<ListReservationsQueryDto>.FromQueryableAsync(result, request.Paging, ct);

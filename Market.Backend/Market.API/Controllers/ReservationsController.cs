@@ -1,4 +1,5 @@
 ﻿using Market.Application.Modules.Sales.Reservations.Commands.Create;
+using Market.Application.Modules.Sales.Reservations.Commands.UploadImage;
 using Market.Application.Modules.Sales.Reservations.Queries.GetOptions;
 using Market.Application.Modules.Sales.Reservations.Queries.List;
 using Market.Application.Modules.Sales.Reservations.Queries.ListAvailableSlots;
@@ -36,5 +37,24 @@ public class ReservationsController(ISender sender) : ControllerBase
         var id = await sender.Send(command, ct);
 
         return CreatedAtAction(nameof(List), new { id });
+    }
+
+    [HttpPost("{id:int}/images")]
+    [RequestSizeLimit(UploadReservationImageCommand.MaxRequestSizeBytes)]
+    public async Task<ActionResult<int>> UploadImage(int id, IFormFile? file, CancellationToken ct)
+    {
+        using var content = new MemoryStream();
+
+        if (file is not null)
+            await file.CopyToAsync(content, ct);
+
+        var imageId = await sender.Send(new UploadReservationImageCommand
+        {
+            ReservationId = id,
+            Content = content.ToArray(),
+            ContentType = file?.ContentType ?? string.Empty
+        }, ct);
+
+        return CreatedAtAction(nameof(List), new { id = imageId });
     }
 }
