@@ -1,6 +1,8 @@
 ﻿using Market.Application.Modules.Sales.Reservations.Commands.Create;
 using Market.Application.Modules.Sales.Reservations.Queries.GetOptions;
 using Market.Application.Modules.Sales.Reservations.Queries.List;
+using Market.Application.Modules.Sales.Reservations.Queries.ListAvailableSlots;
+
 
 namespace Market.API.Controllers;
 
@@ -20,6 +22,12 @@ public class ReservationsController(ISender sender) : ControllerBase
     public async Task<GetReservationOptionsQueryDto> GetOptions(CancellationToken ct)
     {
         return await sender.Send(new GetReservationOptionsQuery(), ct);
+    }
+    [HttpGet("available-slots")]
+    public async Task<List<AvailableDayDto>> ListAvailableSlots(
+    [FromQuery] ListAvailableSlotsQuery query, CancellationToken ct)
+    {
+        return await sender.Send(query, ct);
     }
 
     [HttpPost]
