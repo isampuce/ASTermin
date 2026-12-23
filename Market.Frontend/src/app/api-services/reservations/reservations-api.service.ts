@@ -37,4 +37,10 @@ export class ReservationsApiService {
   create(command: CreateReservationCommand): Observable<CreatedResponse> {
     return this.http.post<CreatedResponse>(this.baseUrl, command);
   }
+  
+  uploadImage(id: number, file: File): Observable<CreatedResponse> {
+    const formData = new FormData();
+    formData.append('file', file);
+    return this.http.post<CreatedResponse>(`${this.baseUrl}/${id}/images`, formData);
+  }
 }

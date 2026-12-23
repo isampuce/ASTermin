@@ -11,6 +11,7 @@ import { VehicleUpsertComponent } from './client-vehicles/vehicle-upsert/vehicle
 import { ClientReservationsComponent } from './client-reservations/client-reservations.component';
 import { ReservationCreateComponent } from './reservation-create/reservation-create.component';
 import { SlotPickerComponent } from './reservation-create/slot-picker/slot-picker.component';
+import { ImagePickerComponent } from './reservation-create/image-picker/image-picker.component';
 import {AccountModule} from '../account/account-module';
 
 
@@ -24,7 +25,8 @@ import {AccountModule} from '../account/account-module';
     VehicleUpsertComponent,
     ClientReservationsComponent,
     ReservationCreateComponent,
-    SlotPickerComponent
+    SlotPickerComponent,
+    ImagePickerComponent
   ],
   imports: [
     SharedModule,

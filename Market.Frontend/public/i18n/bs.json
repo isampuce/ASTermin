@@ -423,6 +423,12 @@
     "NO_SLOTS": "Nema termina",
     "SLOT_HINT": "Izaberite usluge i mehaničara da vidite slobodne termine.",
     "SLOT_REQUIRED": "Izaberite termin.",
+    "ADD_IMAGES": "Dodaj slike kvara",
+    "IMAGES_HINT": "Najviše {{count}} slika, svaka do {{size}} MB (JPG, PNG ili WEBP).",
+    "IMAGES_LIMIT": "Možete dodati najviše {{max}} slika.",
+    "IMAGES_FAILED": "Termin je rezervisan, ali neke slike nisu poslane.",
+    "REMOVE_IMAGE": "Ukloni sliku",
+    "IMAGE": "Slika kvara",
     "STATUSES": {
       "1": "Čeka uplatu",
       "2": "Čeka potvrdu",

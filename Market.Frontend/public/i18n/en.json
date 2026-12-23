@@ -423,6 +423,12 @@
     "NO_SLOTS": "No free times",
     "SLOT_HINT": "Select services and a mechanic to see free appointments.",
     "SLOT_REQUIRED": "Select an appointment.",
+    "ADD_IMAGES": "Add photos of the problem",
+    "IMAGES_HINT": "At most {{count}} photos, up to {{size}} MB each (JPG, PNG or WEBP).",
+    "IMAGES_LIMIT": "You can add at most {{max}} photos.",
+    "IMAGES_FAILED": "The appointment is booked, but some photos were not uploaded.",
+    "REMOVE_IMAGE": "Remove photo",
+    "IMAGE": "Photo of the problem",
     "STATUSES": {
       "1": "Awaiting payment",
       "2": "Awaiting confirmation",

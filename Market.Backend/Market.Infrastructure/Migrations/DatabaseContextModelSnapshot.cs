@@ -1026,6 +1026,38 @@ namespace Market.Infrastructure.Migrations
                     b.ToTable("Reservations", (string)null);
                 });
 
+            modelBuilder.Entity("Market.Domain.Entities.Sales.ReservationImageEntity", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("CreatedAtUtc")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("ImageUrl")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("bit");
+
+                    b.Property<DateTime?>("ModifiedAtUtc")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("ReservationId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ReservationId");
+
+                    b.ToTable("ReservationImages", (string)null);
+                });
+
             modelBuilder.Entity("Market.Domain.Entities.Sales.ReservationItemEntity", b =>
                 {
                     b.Property<int>("Id")
@@ -1253,6 +1285,17 @@ namespace Market.Infrastructure.Migrations
                     b.Navigation("Vehicle");
                 });
 
+            modelBuilder.Entity("Market.Domain.Entities.Sales.ReservationImageEntity", b =>
+                {
+                    b.HasOne("Market.Domain.Entities.Sales.ReservationEntity", "Reservation")
+                        .WithMany("Images")
+                        .HasForeignKey("ReservationId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Reservation");
+                });
+
             modelBuilder.Entity("Market.Domain.Entities.Sales.ReservationItemEntity", b =>
                 {
                     b.HasOne("Market.Domain.Entities.Sales.ReservationEntity", "Reservation")
@@ -1306,6 +1349,8 @@ namespace Market.Infrastructure.Migrations
 
             modelBuilder.Entity("Market.Domain.Entities.Sales.ReservationEntity", b =>
                 {
+                    b.Navigation("Images");
+
                     b.Navigation("Items");
                 });
 #pragma warning restore 612, 618

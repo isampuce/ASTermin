@@ -38,6 +38,7 @@ public class ReservationEntity : BaseEntity
     public decimal DepositAmount { get; set; }
 
     public ICollection<ReservationItemEntity> Items { get; set; } = [];
+    public ICollection<ReservationImageEntity> Images { get; set; } = [];
 
     public static class Constraints
     {

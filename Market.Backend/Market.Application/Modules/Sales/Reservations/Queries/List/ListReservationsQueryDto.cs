@@ -15,4 +15,5 @@ public sealed class ListReservationsQueryDto
     public required List<string> Services { get; init; }
     public required decimal TotalAmount { get; init; }
     public required decimal DepositAmount { get; init; }
+    public required List<string> ImageUrls { get; init; }
 }
