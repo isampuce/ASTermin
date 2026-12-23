@@ -19,6 +19,11 @@ public class MechanicEntity : BaseEntity
     /// </summary>
     public bool IsActive { get; set; }
 
+    /// <summary>
+    /// Increased with every new reservation, so two clients cannot book the same time at once.
+    /// </summary>
+    public int BookingVersion { get; set; }
+
     public ICollection<MechanicWorkingHourEntity> WorkingHours { get; set; } = [];
 
     public static class Constraints

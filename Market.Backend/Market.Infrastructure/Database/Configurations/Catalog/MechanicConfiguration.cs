@@ -15,6 +15,10 @@ public class MechanicConfiguration : IEntityTypeConfiguration<MechanicEntity>
             .Property(x => x.Specialization)
             .HasMaxLength(MechanicEntity.Constraints.SpecializationMaxLength);
 
+        builder
+            .Property(x => x.BookingVersion)
+            .IsConcurrencyToken();
+
         // One user account can belong to only one mechanic.
         builder
             .HasIndex(x => x.UserId)

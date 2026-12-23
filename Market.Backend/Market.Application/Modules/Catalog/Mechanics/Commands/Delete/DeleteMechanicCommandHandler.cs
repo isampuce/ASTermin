@@ -13,6 +13,10 @@ public sealed class DeleteMechanicCommandHandler(IAppDbContext context)
         if (mechanic is null)
             throw new MarketNotFoundException("Mehaničar nije pronađen.");
 
+        // A mechanic with reservations can only be deactivated
+        if (await context.Reservations.AnyAsync(x => x.MechanicId == mechanic.Id, ct))
+            throw new MarketConflictException("Mehaničar ima rezervacije. Umjesto brisanja ga označite kao neaktivnog.");
+
         // The account is deleted too, so a former mechanic can no longer sign in
         context.MechanicWorkingHours.RemoveRange(mechanic.WorkingHours);
         context.Mechanics.Remove(mechanic);
