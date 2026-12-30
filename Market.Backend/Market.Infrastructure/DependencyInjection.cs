@@ -4,6 +4,8 @@ using Market.Infrastructure.Caching;
 using Market.Infrastructure.Common;
 using Market.Infrastructure.Database;
 using Market.Infrastructure.Email;
+
+using Market.Infrastructure.Payments;
 using Market.Shared.Constants;
 using Market.Shared.Options;
 using Microsoft.Extensions.Configuration;
@@ -61,6 +63,10 @@ public static class DependencyInjection
 
         // Uploaded files (product images) in wwwroot/uploads
         services.AddSingleton<IFileStorage, LocalFileStorage>();
+
+        // Card payments
+        services.Configure<StripeOptions>(configuration.GetSection(StripeOptions.SectionName));
+        services.AddSingleton<IPaymentGateway, StripePaymentGateway>();
 
         AddCaching(services, configuration);
         AddExchangeRateProvider(services, configuration);

@@ -26,6 +26,7 @@ public interface IAppDbContext
     DbSet<ReservationEntity> Reservations { get; }
     DbSet<ReservationItemEntity> ReservationItems { get; }
     DbSet<ReservationImageEntity> ReservationImages { get; }
+    DbSet<PaymentEntity> Payments { get; }
 
     DbSet<CurrencyEntity> Currencies { get; }
     DbSet<ExchangeRateEntity> ExchangeRates { get; }

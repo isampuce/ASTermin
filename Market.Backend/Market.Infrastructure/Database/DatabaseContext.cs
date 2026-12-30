@@ -26,6 +26,7 @@ public partial class DatabaseContext : DbContext, IAppDbContext
     public DbSet<ReservationEntity> Reservations => Set<ReservationEntity>();
     public DbSet<ReservationItemEntity> ReservationItems => Set<ReservationItemEntity>();
     public DbSet<ReservationImageEntity> ReservationImages => Set<ReservationImageEntity>();
+    public DbSet<PaymentEntity> Payments => Set<PaymentEntity>();
 
     public DbSet<CurrencyEntity> Currencies => Set<CurrencyEntity>();
     public DbSet<ExchangeRateEntity> ExchangeRates => Set<ExchangeRateEntity>();
