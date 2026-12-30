@@ -6,11 +6,17 @@
 public interface IPaymentGateway
 {
     /// <summary>
-    /// Creates a payment page for the given amount in KM.
+    /// Creates a payment page for the given amount and currency.
     /// </summary>
-    Task<PaymentSession> CreateSessionAsync(string referenceNumber, decimal amount, CancellationToken ct);
+    Task<PaymentSession> CreateSessionAsync(
+        string referenceNumber, decimal amount, string currencyCode, CancellationToken ct);
 
     Task<PaymentSession> GetSessionAsync(string sessionId, CancellationToken ct);
+
+    /// <summary>
+    /// Closes a payment page, so it can't be used for payment anymore.
+    /// </summary>
+    Task<PaymentSession> ExpireSessionAsync(string sessionId, CancellationToken ct);
 }
 
 /// <summary>

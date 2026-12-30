@@ -14,7 +14,8 @@ public sealed class StripePaymentGateway(
     ILogger<StripePaymentGateway> logger)
     : IPaymentGateway
 {
-    public Task<PaymentSession> CreateSessionAsync(string referenceNumber, decimal amount, CancellationToken ct)
+    public Task<PaymentSession> CreateSessionAsync(
+    string referenceNumber, decimal amount, string currencyCode, CancellationToken ct)
     {
         var frontendUrl = frontendOptions.Value.BaseUrl.TrimEnd('/');
 
@@ -29,7 +30,7 @@ public sealed class StripePaymentGateway(
                     Quantity = 1,
                     PriceData = new SessionLineItemPriceDataOptions
                     {
-                        Currency = "bam",
+                        Currency = currencyCode.ToLowerInvariant(),
                         // Stripe expects the amount in the smallest unit (12.50 KM = 1250)
                         UnitAmount = decimal.ToInt64(amount * 100),
                         ProductData = new SessionLineItemPriceDataProductDataOptions
@@ -50,6 +51,11 @@ public sealed class StripePaymentGateway(
     public Task<PaymentSession> GetSessionAsync(string sessionId, CancellationToken ct)
     {
         return SendAsync(service => service.GetAsync(sessionId, cancellationToken: ct));
+    }
+
+    public Task<PaymentSession> ExpireSessionAsync(string sessionId, CancellationToken ct)
+    {
+        return SendAsync(service => service.ExpireAsync(sessionId, cancellationToken: ct));
     }
 
     private async Task<PaymentSession> SendAsync(Func<SessionService, Task<Session>> send)

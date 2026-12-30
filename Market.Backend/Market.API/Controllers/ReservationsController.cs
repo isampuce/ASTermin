@@ -61,9 +61,12 @@ public class ReservationsController(ISender sender) : ControllerBase
     }
 
     [HttpPost("{id:int}/payment")]
-    public async Task<StartPaymentCommandDto> StartPayment(int id, CancellationToken ct)
+    public async Task<StartPaymentCommandDto> StartPayment(
+        int id, StartPaymentCommand command, CancellationToken ct)
     {
-        return await sender.Send(new StartPaymentCommand { ReservationId = id }, ct);
+        // ID from the route takes precedence
+        command.ReservationId = id;
+        return await sender.Send(command, ct);
     }
 
     [HttpPost("confirm-payment")]

@@ -7,6 +7,7 @@ public sealed class StartPaymentCommandHandler(
     IAppDbContext context,
     IAppCurrentUser currentUser,
     IPaymentGateway paymentGateway,
+    ICurrencyConverter currencyConverter,
     TimeProvider timeProvider)
     : IRequestHandler<StartPaymentCommand, StartPaymentCommandDto>
 {
@@ -30,19 +31,31 @@ public sealed class StartPaymentCommandHandler(
         if (reservation.StartsAtUtc <= nowUtc)
             throw new MarketConflictException("Termin je već prošao.");
 
-        var openUrl = await CheckLastPaymentAsync(reservation.Id, nowUtc, ct);
+        var openUrl = await CheckLastPaymentAsync(reservation.Id, request.CurrencyCode, nowUtc, ct);
 
         if (openUrl is not null)
             return new StartPaymentCommandDto { Url = openUrl };
 
         // The amount comes from the database, never from the browser
-        var session = await paymentGateway
-            .CreateSessionAsync(reservation.ReferenceNumber, reservation.DepositAmount, ct);
+        var conversion = await currencyConverter
+            .ConvertAsync(reservation.DepositAmount, PaymentCurrencies.Bam, request.CurrencyCode, nowUtc, ct);
 
+        var currencyId = await context.Currencies
+            .Where(x => x.Code == conversion.To)
+            .Select(x => x.Id)
+            .SingleAsync(ct);
+
+        var session = await paymentGateway
+            .CreateSessionAsync(reservation.ReferenceNumber, conversion.ConvertedAmount, conversion.To, ct);
+
+        // The rate is saved too, because it can change later
         context.Payments.Add(new PaymentEntity
         {
             ReservationId = reservation.Id,
-            Amount = reservation.DepositAmount,
+            CurrencyId = currencyId,
+            Amount = conversion.ConvertedAmount,
+            ExchangeRate = conversion.ToRateToBase,
+            AmountInBam = reservation.DepositAmount,
             Status = PaymentStatusType.Pending,
             StripeSessionId = session.Id
         });
@@ -53,13 +66,15 @@ public sealed class StartPaymentCommandHandler(
     }
 
     /// <summary>
-    /// The client may have already opened the payment page. Using the same page again prevents a double payment.
+    /// The client may have already opened a payment page. Only one page can be open, to prevent a double payment.
     /// </summary>
-    private async Task<string?> CheckLastPaymentAsync(int reservationId, DateTime nowUtc, CancellationToken ct)
+    private async Task<string?> CheckLastPaymentAsync(
+        int reservationId, string currencyCode, DateTime nowUtc, CancellationToken ct)
     {
         var payment = await context.Payments
             .Include(x => x.Reservation)
-            .Where(x => x.ReservationId == reservationId)
+            .Include(x => x.Currency)
+            .Where(x => x.ReservationId == reservationId && x.Status == PaymentStatusType.Pending)
             .OrderByDescending(x => x.Id)
             .FirstOrDefaultAsync(ct);
 
@@ -77,6 +92,16 @@ public sealed class StartPaymentCommandHandler(
             throw new MarketConflictException("Kapara je već plaćena.");
         }
 
-        return session.Url;
+        if (session.Url is not null)
+        {
+            if (payment.Currency!.Code == currencyCode)
+                return session.Url;
+
+            // The client selected another currency, so the old page must not stay open
+            await paymentGateway.ExpireSessionAsync(payment.StripeSessionId, ct);
+        }
+
+        payment.Status = PaymentStatusType.Expired;
+        return null;
     }
 }
