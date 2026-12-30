@@ -77,6 +77,12 @@
           <td mat-cell *matCellDef="let reservation">
             <div class="main-text">{{ reservation.totalAmount | money }}</div>
             <div>{{ 'RESERVATIONS.DEPOSIT' | translate }}: {{ reservation.depositAmount | money }}</div>
+                        @if (reservation.paidAmount !== null) {
+              <div>
+                {{ 'RESERVATIONS.PAID' | translate }}:
+                {{ reservation.paidAmount | number: '1.2-2' }} {{ reservation.paidCurrencySymbol }}
+              </div>
+            }
           </td>
         </ng-container>
 

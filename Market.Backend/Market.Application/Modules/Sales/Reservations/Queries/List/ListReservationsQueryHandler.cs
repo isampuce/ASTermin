@@ -1,4 +1,6 @@
-﻿namespace Market.Application.Modules.Sales.Reservations.Queries.List;
+﻿using Market.Domain.Entities.Sales;
+
+namespace Market.Application.Modules.Sales.Reservations.Queries.List;
 
 public sealed class ListReservationsQueryHandler(IAppDbContext context, IAppCurrentUser currentUser)
     : IRequestHandler<ListReservationsQuery, PageResult<ListReservationsQueryDto>>
@@ -33,6 +35,14 @@ public sealed class ListReservationsQueryHandler(IAppDbContext context, IAppCurr
                 Services = x.Items.OrderBy(i => i.ServiceName).Select(i => i.ServiceName).ToList(),
                 TotalAmount = x.TotalAmount,
                 DepositAmount = x.DepositAmount,
+                PaidAmount = x.Payments
+                    .Where(p => p.Status == PaymentStatusType.Paid)
+                    .Select(p => (decimal?)p.Amount)
+                    .FirstOrDefault(),
+                PaidCurrencySymbol = x.Payments
+                    .Where(p => p.Status == PaymentStatusType.Paid)
+                    .Select(p => p.Currency!.Symbol)
+                    .FirstOrDefault(),
                 ImageUrls = x.Images.OrderBy(i => i.Id).Select(i => i.ImageUrl).ToList()
             });
 

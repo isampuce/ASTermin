@@ -14,13 +14,16 @@ public sealed class StripePaymentGateway(
     ILogger<StripePaymentGateway> logger)
     : IPaymentGateway
 {
-    public Task<PaymentSession> CreateSessionAsync(string referenceNumber, decimal amount, CancellationToken ct)
+        public Task<PaymentSession> CreateSessionAsync(
+        string referenceNumber, decimal amount, string currencyCode, CancellationToken ct)
     {
         var frontendUrl = frontendOptions.Value.BaseUrl.TrimEnd('/');
 
         var options = new SessionCreateOptions
         {
             Mode = "payment",
+            // The client can choose between EUR and the local currency on the payment page
+            AdaptivePricing = new SessionAdaptivePricingOptions { Enabled = true },
             ClientReferenceId = referenceNumber,
             LineItems =
             [
@@ -29,7 +32,7 @@ public sealed class StripePaymentGateway(
                     Quantity = 1,
                     PriceData = new SessionLineItemPriceDataOptions
                     {
-                        Currency = "bam",
+                        Currency = currencyCode.ToLowerInvariant(),
                         // Stripe expects the amount in the smallest unit (12.50 KM = 1250)
                         UnitAmount = decimal.ToInt64(amount * 100),
                         ProductData = new SessionLineItemPriceDataProductDataOptions
@@ -52,6 +55,11 @@ public sealed class StripePaymentGateway(
         return SendAsync(service => service.GetAsync(sessionId, cancellationToken: ct));
     }
 
+    public Task<PaymentSession> ExpireSessionAsync(string sessionId, CancellationToken ct)
+    {
+        return SendAsync(service => service.ExpireAsync(sessionId, cancellationToken: ct));
+    }
+
     private async Task<PaymentSession> SendAsync(Func<SessionService, Task<Session>> send)
     {
         var secretKey = stripeOptions.Value.SecretKey;
@@ -63,11 +71,15 @@ public sealed class StripePaymentGateway(
         {
             var session = await send(new SessionService(new StripeClient(secretKey)));
 
+            // The currency and the amount that the client chose on the payment page
+            var chosen = session.PresentmentDetails;
+
             return new PaymentSession(
                 session.Id,
                 session.Url,
                 session.PaymentStatus == "paid",
-                session.PaymentIntentId);
+                              session.PaymentIntentId,
+                chosen?.PresentmentCurrency == "bam" ? chosen.PresentmentAmount / 100m : null);
         }
         catch (Exception ex) when (ex is StripeException or HttpRequestException)
         {

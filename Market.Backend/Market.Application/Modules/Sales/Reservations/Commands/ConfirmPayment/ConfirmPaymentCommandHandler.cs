@@ -31,8 +31,8 @@ public sealed class ConfirmPaymentCommandHandler(
 
             if (session.IsPaid)
             {
-                PaymentCompletion.MarkAsPaid(payment, session, timeProvider.GetUtcNow().UtcDateTime);
-                await context.SaveChangesAsync(ct);
+                await PaymentCompletion.MarkAsPaidAsync(
+        context, payment, session, timeProvider.GetUtcNow().UtcDateTime, ct);
             }
         }
 

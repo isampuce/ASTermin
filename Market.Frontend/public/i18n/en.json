@@ -430,6 +430,7 @@
     "REMOVE_IMAGE": "Remove photo",
     "IMAGE": "Photo of the problem",
     "PAY_DEPOSIT": "Pay deposit",
+    "PAID": "Paid",
     "PAYMENT_SUCCESS": "The deposit is paid",
     "PAYMENT_SUCCESS_NOTE": "Reservation {{number}} is now awaiting confirmation from the workshop.",
     "PAYMENT_FAILED": "The payment is not completed",

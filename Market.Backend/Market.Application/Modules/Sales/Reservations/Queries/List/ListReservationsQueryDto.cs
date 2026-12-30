@@ -15,5 +15,10 @@ public sealed class ListReservationsQueryDto
     public required List<string> Services { get; init; }
     public required decimal TotalAmount { get; init; }
     public required decimal DepositAmount { get; init; }
+
+    // Null until the deposit is paid
+    public required decimal? PaidAmount { get; init; }
+    public required string? PaidCurrencySymbol { get; init; }
+
     public required List<string> ImageUrls { get; init; }
 }

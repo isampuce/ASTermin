@@ -1,4 +1,5 @@
-﻿using Market.Domain.Entities.Sales;
+﻿using Market.Domain.Entities.Finance;
+using Market.Domain.Entities.Sales;
 
 namespace Market.Infrastructure.Database.Configurations.Sales;
 
@@ -25,6 +26,18 @@ public class PaymentConfiguration : IEntityTypeConfiguration<PaymentEntity>
             .HasOne(x => x.Reservation)
             .WithMany(x => x.Payments)
             .HasForeignKey(x => x.ReservationId)
+            .OnDelete(DeleteBehavior.Restrict);
+
+        builder
+            .Property(x => x.ExchangeRate)
+            .HasPrecision(
+                ExchangeRateEntity.Constraints.RatePrecision,
+                ExchangeRateEntity.Constraints.RateScale);
+
+        builder
+            .HasOne(x => x.Currency)
+            .WithMany()
+            .HasForeignKey(x => x.CurrencyId)
             .OnDelete(DeleteBehavior.Restrict);
     }
 }
