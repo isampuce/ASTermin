@@ -1,3 +1,4 @@
+import { HttpErrorResponse } from '@angular/common/http';
 import { Component, inject, OnInit } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
 import { ReservationsApiService } from '../../../api-services/reservations/reservations-api.service';
@@ -7,6 +8,8 @@ import {
   ReservationStatusType,
 } from '../../../api-services/reservations/reservations-api.model';
 import { BaseListPagedComponent } from '../../../core/components/base-classes/base-list-paged-component';
+import { getErrorMessage } from '../../../core/interceptors/error-logging-interceptor.service';
+import { ToasterService } from '../../../core/services/toaster.service';
 
 /** Reservations of the signed-in client (/client/reservations). */
 @Component({
@@ -21,6 +24,9 @@ export class ClientReservationsComponent
 {
   private api = inject(ReservationsApiService);
   private translate = inject(TranslateService);
+    private toaster = inject(ToasterService);
+
+  isPaying = false;
 
   displayedColumns = ['startsAt', 'vehicle', 'services', 'mechanic', 'amount', 'status'];
 
@@ -52,5 +58,26 @@ export class ClientReservationsComponent
     // A new filter always starts from the first page
     this.request.paging.page = 1;
     this.loadPagedData();
+  }
+  
+  canPay(reservation: ReservationDto): boolean {
+    return (
+      reservation.status === ReservationStatusType.AwaitingPayment &&
+      new Date(reservation.startsAtUtc) > new Date()
+    );
+  }
+
+  pay(reservation: ReservationDto): void {
+    this.isPaying = true;
+
+    this.api.startPayment(reservation.id).subscribe({
+      // The payment page is on the Stripe website, so the router can't open it
+      next: ({ url }) => (window.location.href = url),
+      error: (err: HttpErrorResponse) => {
+        this.isPaying = false;
+        this.toaster.error(getErrorMessage(err));
+        this.loadPagedData();
+      },
+    });
   }
 }

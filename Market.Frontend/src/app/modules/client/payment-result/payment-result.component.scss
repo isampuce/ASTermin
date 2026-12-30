@@ -1,0 +1,14 @@
+@use '../client-page';
+
+.payment-page {
+  @include client-page.page;
+}
+
+.state-card {
+  @include client-page.state-card;
+}
+
+h1 {
+  margin: 0;
+  font-size: 24px;
+}

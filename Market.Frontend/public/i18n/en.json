@@ -429,6 +429,11 @@
     "IMAGES_FAILED": "The appointment is booked, but some photos were not uploaded.",
     "REMOVE_IMAGE": "Remove photo",
     "IMAGE": "Photo of the problem",
+    "PAY_DEPOSIT": "Pay deposit",
+    "PAYMENT_SUCCESS": "The deposit is paid",
+    "PAYMENT_SUCCESS_NOTE": "Reservation {{number}} is now awaiting confirmation from the workshop.",
+    "PAYMENT_FAILED": "The payment is not completed",
+    "PAYMENT_FAILED_NOTE": "The deposit is not paid. You can try again from your reservations.",
     "STATUSES": {
       "1": "Awaiting payment",
       "2": "Awaiting confirmation",

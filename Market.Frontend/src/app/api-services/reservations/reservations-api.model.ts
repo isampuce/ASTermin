@@ -65,3 +65,12 @@ export interface CreateReservationCommand {
   startTime: string;
   problemDescription: string | null;
 }
+
+export interface StartPaymentResponse {
+  url: string;
+}
+
+export interface ConfirmPaymentResponse {
+  isPaid: boolean;
+  referenceNumber: string;
+}
