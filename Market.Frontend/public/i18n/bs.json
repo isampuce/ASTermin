@@ -430,6 +430,7 @@
     "REMOVE_IMAGE": "Ukloni sliku",
     "IMAGE": "Slika kvara",
     "PAY_DEPOSIT": "Plati kaparu",
+    "PAID": "Plaćeno",
     "PAYMENT_SUCCESS": "Kapara je plaćena",
     "PAYMENT_SUCCESS_NOTE": "Rezervacija {{number}} sada čeka potvrdu radionice.",
     "PAYMENT_FAILED": "Plaćanje nije završeno",

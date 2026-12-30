@@ -14,14 +14,16 @@ public sealed class StripePaymentGateway(
     ILogger<StripePaymentGateway> logger)
     : IPaymentGateway
 {
-    public Task<PaymentSession> CreateSessionAsync(
-    string referenceNumber, decimal amount, string currencyCode, CancellationToken ct)
+        public Task<PaymentSession> CreateSessionAsync(
+        string referenceNumber, decimal amount, string currencyCode, CancellationToken ct)
     {
         var frontendUrl = frontendOptions.Value.BaseUrl.TrimEnd('/');
 
         var options = new SessionCreateOptions
         {
             Mode = "payment",
+            // The client can choose between EUR and the local currency on the payment page
+            AdaptivePricing = new SessionAdaptivePricingOptions { Enabled = true },
             ClientReferenceId = referenceNumber,
             LineItems =
             [
@@ -69,11 +71,15 @@ public sealed class StripePaymentGateway(
         {
             var session = await send(new SessionService(new StripeClient(secretKey)));
 
+            // The currency and the amount that the client chose on the payment page
+            var chosen = session.PresentmentDetails;
+
             return new PaymentSession(
                 session.Id,
                 session.Url,
                 session.PaymentStatus == "paid",
-                session.PaymentIntentId);
+                              session.PaymentIntentId,
+                chosen?.PresentmentCurrency == "bam" ? chosen.PresentmentAmount / 100m : null);
         }
         catch (Exception ex) when (ex is StripeException or HttpRequestException)
         {

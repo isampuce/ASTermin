@@ -22,4 +22,5 @@ public interface IPaymentGateway
 /// <summary>
 /// Payment page. Url is null when the page is no longer open.
 /// </summary>
-public sealed record PaymentSession(string Id, string? Url, bool IsPaid, string? PaymentIntentId);
+public sealed record PaymentSession(
+    string Id, string? Url, bool IsPaid, string? PaymentIntentId, decimal? PaidInBam);

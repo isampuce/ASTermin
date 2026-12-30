@@ -5,8 +5,7 @@
 /// </summary>
 public sealed class StartPaymentCommand : IRequest<StartPaymentCommandDto>
 {
-    public int ReservationId { get; set; }
-    public required string CurrencyCode { get; set; }
+    public int ReservationId { get; init; }
 }
 
 public sealed class StartPaymentCommandDto

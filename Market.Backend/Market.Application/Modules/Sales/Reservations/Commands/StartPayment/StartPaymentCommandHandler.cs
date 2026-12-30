@@ -31,14 +31,15 @@ public sealed class StartPaymentCommandHandler(
         if (reservation.StartsAtUtc <= nowUtc)
             throw new MarketConflictException("Termin je već prošao.");
 
-        var openUrl = await CheckLastPaymentAsync(reservation.Id, request.CurrencyCode, nowUtc, ct);
+        var openUrl = await CheckLastPaymentAsync(reservation.Id, nowUtc, ct);
 
         if (openUrl is not null)
             return new StartPaymentCommandDto { Url = openUrl };
 
-        // The amount comes from the database, never from the browser
+        // The amount comes from the database, never from the browser.
+        // It is sent in EUR, because then the payment page offers both EUR and KM.
         var conversion = await currencyConverter
-            .ConvertAsync(reservation.DepositAmount, PaymentCurrencies.Bam, request.CurrencyCode, nowUtc, ct);
+            .ConvertAsync(reservation.DepositAmount, PaymentCurrencies.Bam, PaymentCurrencies.Eur, nowUtc, ct);
 
         var currencyId = await context.Currencies
             .Where(x => x.Code == conversion.To)
@@ -68,12 +69,10 @@ public sealed class StartPaymentCommandHandler(
     /// <summary>
     /// The client may have already opened a payment page. Only one page can be open, to prevent a double payment.
     /// </summary>
-    private async Task<string?> CheckLastPaymentAsync(
-        int reservationId, string currencyCode, DateTime nowUtc, CancellationToken ct)
+    private async Task<string?> CheckLastPaymentAsync(int reservationId, DateTime nowUtc, CancellationToken ct)
     {
         var payment = await context.Payments
             .Include(x => x.Reservation)
-            .Include(x => x.Currency)
             .Where(x => x.ReservationId == reservationId && x.Status == PaymentStatusType.Pending)
             .OrderByDescending(x => x.Id)
             .FirstOrDefaultAsync(ct);
@@ -86,20 +85,12 @@ public sealed class StartPaymentCommandHandler(
         // The client paid, but closed the browser before returning to our page
         if (session.IsPaid)
         {
-            PaymentCompletion.MarkAsPaid(payment, session, nowUtc);
-            await context.SaveChangesAsync(ct);
-
+            await PaymentCompletion.MarkAsPaidAsync(context, payment, session, nowUtc, ct);
             throw new MarketConflictException("Kapara je već plaćena.");
         }
 
         if (session.Url is not null)
-        {
-            if (payment.Currency!.Code == currencyCode)
-                return session.Url;
-
-            // The client selected another currency, so the old page must not stay open
-            await paymentGateway.ExpireSessionAsync(payment.StripeSessionId, ct);
-        }
+            return session.Url;
 
         payment.Status = PaymentStatusType.Expired;
         return null;

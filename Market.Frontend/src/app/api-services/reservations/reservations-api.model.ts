@@ -29,6 +29,8 @@ export interface ReservationDto {
   services: string[];
   totalAmount: number;
   depositAmount: number;
+  paidAmount: number | null;
+  paidCurrencySymbol: string | null;
   imageUrls: string[];
 }
 
