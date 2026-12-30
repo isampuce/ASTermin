@@ -39,6 +39,7 @@ public class ReservationEntity : BaseEntity
 
     public ICollection<ReservationItemEntity> Items { get; set; } = [];
     public ICollection<ReservationImageEntity> Images { get; set; } = [];
+    public ICollection<PaymentEntity> Payments { get; set; } = [];
 
     public static class Constraints
     {

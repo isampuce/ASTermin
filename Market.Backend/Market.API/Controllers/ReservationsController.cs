@@ -1,4 +1,6 @@
-﻿using Market.Application.Modules.Sales.Reservations.Commands.Create;
+﻿using Market.Application.Modules.Sales.Reservations.Commands.ConfirmPayment;
+using Market.Application.Modules.Sales.Reservations.Commands.Create;
+using Market.Application.Modules.Sales.Reservations.Commands.StartPayment;
 using Market.Application.Modules.Sales.Reservations.Commands.UploadImage;
 using Market.Application.Modules.Sales.Reservations.Queries.GetOptions;
 using Market.Application.Modules.Sales.Reservations.Queries.List;
@@ -56,5 +58,17 @@ public class ReservationsController(ISender sender) : ControllerBase
         }, ct);
 
         return CreatedAtAction(nameof(List), new { id = imageId });
+    }
+
+    [HttpPost("{id:int}/payment")]
+    public async Task<StartPaymentCommandDto> StartPayment(int id, CancellationToken ct)
+    {
+        return await sender.Send(new StartPaymentCommand { ReservationId = id }, ct);
+    }
+
+    [HttpPost("confirm-payment")]
+    public async Task<ConfirmPaymentCommandDto> ConfirmPayment(ConfirmPaymentCommand command, CancellationToken ct)
+    {
+        return await sender.Send(command, ct);
     }
 }

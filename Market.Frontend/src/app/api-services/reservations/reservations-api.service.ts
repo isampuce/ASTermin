@@ -5,12 +5,14 @@ import { environment } from '../../../environments/environment';
 import { buildHttpParams } from '../../core/models/build-http-params';
 import { CreatedResponse } from '../../core/models/created-response';
 import {
-    AvailableDayDto,
+  AvailableDayDto,
+  ConfirmPaymentResponse,
   CreateReservationCommand,
   ListAvailableSlotsRequest,
   ListReservationsRequest,
   ListReservationsResponse,
   ReservationOptionsDto,
+  StartPaymentResponse,
 } from './reservations-api.model';
 
 @Injectable({
@@ -42,5 +44,13 @@ export class ReservationsApiService {
     const formData = new FormData();
     formData.append('file', file);
     return this.http.post<CreatedResponse>(`${this.baseUrl}/${id}/images`, formData);
+  }
+  
+  startPayment(id: number): Observable<StartPaymentResponse> {
+    return this.http.post<StartPaymentResponse>(`${this.baseUrl}/${id}/payment`, {});
+  }
+
+  confirmPayment(sessionId: string): Observable<ConfirmPaymentResponse> {
+    return this.http.post<ConfirmPaymentResponse>(`${this.baseUrl}/confirm-payment`, { sessionId });
   }
 }

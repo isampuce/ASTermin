@@ -1,0 +1,19 @@
+<div class="payment-page">
+  @if (isLoading) {
+    <mat-spinner diameter="40"></mat-spinner>
+  } @else {
+    <mat-card class="state-card" appearance="outlined">
+      @if (result?.isPaid) {
+        <mat-icon class="state-icon">check_circle</mat-icon>
+        <h1>{{ 'RESERVATIONS.PAYMENT_SUCCESS' | translate }}</h1>
+        <p>{{ 'RESERVATIONS.PAYMENT_SUCCESS_NOTE' | translate: { number: result?.referenceNumber } }}</p>
+      } @else {
+        <mat-icon class="state-icon error">error_outline</mat-icon>
+        <h1>{{ 'RESERVATIONS.PAYMENT_FAILED' | translate }}</h1>
+        <p>{{ errorMessage ?? ('RESERVATIONS.PAYMENT_FAILED_NOTE' | translate) }}</p>
+      }
+
+      <a mat-flat-button routerLink="/client/reservations">{{ 'RESERVATIONS.TITLE' | translate }}</a>
+    </mat-card>
+  }
+</div>
